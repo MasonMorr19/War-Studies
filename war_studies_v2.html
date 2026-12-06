@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>兵法 — The Grammar of War · Personal Edition</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;700&family=Cinzel+Decorative:wght@400;700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=JetBrains+Mono:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --void: #09080c;
+  --deep: #110e18;
+  --card: #1a1525;
+  --panel: #211b30;
+  --border: #2e2540;
+  --muted: #6b5f88;
+  --body: #c8bfd8;
+  --bright: #ede8f5;
+  --gold: #c9a84c;
+  --gold2: #f0d080;
+  --red: #c0392b;
+  --sun-c: #e8724a;
+  --claus-c: #5b8fd4;
+  --strat-c: #5caa6f;
+  --sufi-c: #c47ab8;
+  --bash-c: #d4924a;
+  --sports-c: #4ab8c4;
+  --r: 8px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--void);color:var(--body);font-family:'Crimson Pro',Georgia,serif;font-size:16px;line-height:1.7;min-height:100vh;}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:6px;height:6px;}
+::-webkit-scrollbar-track{background:var(--deep);}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px;}
+
+/* HEADER */
+.app-header{
+  background:linear-gradient(135deg,#0d0b14 0%,#1a1030 50%,#0d0b14 100%);
+  border-bottom:1px solid var(--gold);
+  padding:16px 20px;
+  display:flex;align-items:center;gap:16px;
+  position:sticky;top:0;z-index:100;
+}
+.hdr-glyph{font-family:'Noto Serif SC',serif;font-size:38px;color:var(--gold);letter-spacing:4px;line-height:1;text-shadow:0 0 20px rgba(201,168,76,0.4);}
+.hdr-body{flex:1;}
+.hdr-title{font-family:'Cinzel Decorative',serif;font-size:15px;color:var(--bright);letter-spacing:1px;}
+.hdr-sub{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--gold);margin-top:2px;letter-spacing:1px;}
+.hdr-tags{display:flex;gap:6px;flex-wrap:wrap;}
+.htag{font-family:'JetBrains Mono',monospace;font-size:9px;padding:3px 8px;border-radius:3px;border:1px solid;letter-spacing:.5px;}
+.ht-sun{color:var(--sun-c);border-color:rgba(232,114,74,.35);background:rgba(232,114,74,.07);}
+.ht-claus{color:var(--claus-c);border-color:rgba(91,143,212,.35);background:rgba(91,143,212,.07);}
+.ht-strat{color:var(--strat-c);border-color:rgba(92,170,111,.35);background:rgba(92,170,111,.07);}
+.ht-sufi{color:var(--sufi-c);border-color:rgba(196,122,184,.35);background:rgba(196,122,184,.07);}
+.ht-bash{color:var(--bash-c);border-color:rgba(212,146,74,.35);background:rgba(212,146,74,.07);}
+
+/* NAV */
+.nav{background:var(--deep);border-bottom:1px solid var(--border);display:flex;overflow-x:auto;position:sticky;top:73px;z-index:99;}
+.nav-item{padding:10px 14px;cursor:pointer;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);white-space:nowrap;border-bottom:2px solid transparent;transition:.2s;letter-spacing:.8px;text-transform:uppercase;}
+.nav-item:hover{color:var(--body);}
+.nav-item.on{color:var(--gold2);border-bottom-color:var(--gold);}
+
+/* LAYOUT */
+.main{max-width:920px;margin:0 auto;padding:24px 16px;}
+.sec{display:none;}.sec.on{display:block;}
+.s-title{font-family:'Cinzel Decorative',serif;font-size:15px;color:var(--gold);letter-spacing:1px;margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid var(--border);}
+
+/* CARDS */
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:16px;}
+.card-gold{border-color:rgba(201,168,76,.3);background:linear-gradient(135deg,var(--card),#1e1a28);}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0;}
+.trio-box{padding:13px;border-radius:6px;font-size:13.5px;line-height:1.6;}
+.trio-box h4{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;}
+.tsun{background:rgba(232,114,74,.06);border-left:3px solid var(--sun-c);}h4.lsun{color:var(--sun-c);}
+.tclaus{background:rgba(91,143,212,.06);border-left:3px solid var(--claus-c);}h4.lclaus{color:var(--claus-c);}
+.tstrat{background:rgba(92,170,111,.06);border-left:3px solid var(--strat-c);}h4.lstrat{color:var(--strat-c);}
+.tsufi{background:rgba(196,122,184,.06);border-left:3px solid var(--sufi-c);}h4.lsufi{color:var(--sufi-c);}
+
+/* GLOWBOXES */
+.glow{border-radius:var(--r);padding:14px 16px;margin:12px 0;font-size:13.5px;line-height:1.65;}
+.glow-gold{background:rgba(201,168,76,.06);border:1px solid rgba(201,168,76,.2);}
+.glow-sufi{background:rgba(196,122,184,.06);border:1px solid rgba(196,122,184,.2);}
+.glow-bash{background:rgba(212,146,74,.06);border:1px solid rgba(212,146,74,.25);}
+.glow-sports{background:rgba(74,184,196,.06);border:1px solid rgba(74,184,196,.2);}
+.glow-red{background:rgba(192,57,43,.06);border:1px solid rgba(192,57,43,.25);}
+
+/* TABLES */
+.tbl{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0;}
+.tbl th{padding:9px 11px;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.8px;text-transform:uppercase;background:var(--panel);color:var(--muted);}
+.tbl td{padding:9px 11px;border-top:1px solid var(--border);vertical-align:top;line-height:1.5;}
+.tbl tr:hover td{background:rgba(255,255,255,.02);}
+.tbl .th-gold{color:var(--gold2);}
+.tbl .th-sun{color:var(--sun-c);}
+.tbl .th-claus{color:var(--claus-c);}
+.tbl .th-strat{color:var(--strat-c);}
+.tbl .th-sufi{color:var(--sufi-c);}
+.tbl .th-bash{color:var(--bash-c);}
+
+/* PILLS */
+.pill{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:9px;padding:2px 7px;border-radius:3px;letter-spacing:.5px;}
+.pill-sun{background:rgba(232,114,74,.12);color:var(--sun-c);border:1px solid rgba(232,114,74,.25);}
+.pill-claus{background:rgba(91,143,212,.12);color:var(--claus-c);border:1px solid rgba(91,143,212,.25);}
+.pill-strat{background:rgba(92,170,111,.12);color:var(--strat-c);border:1px solid rgba(92,170,111,.25);}
+.pill-sufi{background:rgba(196,122,184,.12);color:var(--sufi-c);border:1px solid rgba(196,122,184,.25);}
+.pill-bash{background:rgba(212,146,74,.12);color:var(--bash-c);border:1px solid rgba(212,146,74,.25);}
+.pill-gold{background:rgba(201,168,76,.12);color:var(--gold2);border:1px solid rgba(201,168,76,.25);}
+.pill-sports{background:rgba(74,184,196,.12);color:var(--sports-c);border:1px solid rgba(74,184,196,.25);}
+
+/* BUTTONS */
+.btn{font-family:'JetBrains Mono',monospace;font-size:10px;padding:7px 13px;border-radius:4px;cursor:pointer;border:1px solid var(--border);background:var(--card);color:var(--body);transition:.15s;letter-spacing:.5px;}
+.btn:hover{background:var(--panel);}
+.btn.active,.btn-gold{background:rgba(201,168,76,.12);border-color:var(--gold);color:var(--gold2);}
+
+/* ── FLASHCARD SECTION ── */
+.fc-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px;}
+.fc-toggles{display:flex;gap:6px;margin-left:auto;}
+.fc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;}
+.fc{height:180px;perspective:700px;cursor:pointer;}
+.fc-inner{width:100%;height:100%;transition:transform .5s cubic-bezier(.4,0,.2,1);transform-style:preserve-3d;position:relative;}
+.fc.flip .fc-inner{transform:rotateY(180deg);}
+.fcs,.fcb{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:var(--r);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px;border:1px solid var(--border);}
+.fcs{background:var(--card);}
+.fcb{background:var(--panel);transform:rotateY(180deg);text-align:center;}
+.fc-char{font-family:'Noto Serif SC',serif;font-size:48px;color:var(--gold2);line-height:1;}
+.fc-pin{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gold);margin-top:5px;}
+.fc-wk{position:absolute;top:6px;right:8px;font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--muted);}
+.fc-mean{font-size:13px;font-weight:600;color:var(--bright);margin-bottom:4px;}
+.fc-bash{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--bash-c);margin:2px 0;}
+.fc-lory{font-size:11px;color:var(--sufi-c);font-style:italic;line-height:1.4;margin-top:4px;}
+.fc-majsys{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);margin-top:3px;}
+.show-bash .fc-bash{display:block;}
+.hide-bash .fc-bash{display:none;}
+.show-lory .fc-lory,.show-lory .fc-majsys{display:block;}
+.hide-lory .fc-lory,.hide-lory .fc-majsys{display:none;}
+
+/* ── STRATAGEMS ── */
+.strat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px;}
+.sc{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:14px;cursor:pointer;transition:.15s;}
+.sc:hover{background:var(--panel);}
+.sc.set1{border-top:2px solid var(--red);}
+.sc.set2{border-top:2px solid var(--gold);}
+.sc.set3{border-top:2px solid var(--strat-c);}
+.sc.set4{border-top:2px solid var(--claus-c);}
+.sc.set5{border-top:2px solid var(--sufi-c);}
+.sc.set6{border-top:2px solid var(--muted);}
+.sc-n{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);}
+.sc-ch{font-family:'Noto Serif SC',serif;font-size:22px;color:var(--gold2);margin:3px 0;}
+.sc-py{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--gold);}
+.sc-en{font-size:13.5px;font-weight:600;color:var(--bright);margin:4px 0;}
+.sc-desc{font-size:12.5px;color:var(--body);line-height:1.55;margin-top:8px;display:none;}
+.sc.open .sc-desc{display:block;}
+.sc-sports{font-size:11.5px;color:var(--sports-c);margin-top:6px;font-style:italic;display:none;}
+.sc.open .sc-sports{display:block;}
+
+/* ── MEMORY PALACE ── */
+.river{display:flex;flex-direction:column;align-items:stretch;}
+.rstation{display:grid;grid-template-columns:52px 1fr;gap:12px;padding:14px;background:var(--card);border:1px solid var(--border);border-radius:var(--r);cursor:pointer;transition:.15s;}
+.rstation:hover{background:var(--panel);}
+.rs-num{width:48px;height:48px;background:linear-gradient(135deg,var(--gold),#8b5e1a);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Noto Serif SC',serif;font-size:19px;color:var(--void);flex-shrink:0;font-weight:700;}
+.rs-loc{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;}
+.rs-name{font-size:15px;font-weight:600;color:var(--bright);margin:2px 0;}
+.rs-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;}
+.rs-detail{font-size:13px;color:var(--body);line-height:1.65;margin-top:10px;display:none;border-top:1px solid var(--border);padding-top:10px;}
+.rstation.open .rs-detail{display:block;}
+.river-drop{width:2px;height:22px;background:linear-gradient(to bottom,rgba(74,130,255,.6),rgba(74,130,255,.2));margin:0 auto;margin-left:37px;}
+
+/* ── INNER WAR ── */
+.nafs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:14px 0;}
+.nafs-card{background:var(--card);border:1px solid rgba(196,122,184,.2);border-radius:var(--r);padding:14px;}
+.nafs-ar{font-size:22px;color:var(--sufi-c);margin-bottom:4px;direction:rtl;font-family:'Noto Serif SC',serif;}
+.nafs-name{font-size:14px;font-weight:600;color:var(--bright);}
+.nafs-tr{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--gold);margin:3px 0;}
+.nafs-desc{font-size:12.5px;color:var(--body);line-height:1.5;margin-top:6px;}
+.nafs-par{font-size:11.5px;color:var(--strat-c);margin-top:6px;font-style:italic;}
+
+/* ── SPORTS MODE ── */
+.sport-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:14px 0;}
+.sport-card{background:var(--card);border:1px solid rgba(74,184,196,.2);border-radius:var(--r);padding:14px;}
+.sp-concept{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--sports-c);text-transform:uppercase;letter-spacing:1px;}
+.sp-title{font-size:14px;font-weight:600;color:var(--bright);margin:3px 0;}
+.sp-war{font-size:12px;color:var(--muted);font-style:italic;margin-bottom:6px;}
+.sp-bet{font-size:12.5px;color:var(--body);line-height:1.5;}
+.sp-example{font-size:11.5px;color:var(--gold);margin-top:6px;font-style:italic;}
+.vasy-banner{background:linear-gradient(135deg,rgba(0,50,120,.3),rgba(100,30,0,.3));border:1px solid rgba(201,168,76,.2);border-radius:var(--r);padding:16px;margin:16px 0;display:grid;grid-template-columns:1fr 40px 1fr;gap:12px;align-items:center;}
+.vasy-side h3{font-size:14px;color:var(--bright);margin-bottom:4px;}
+.vasy-side p{font-size:12.5px;color:var(--body);line-height:1.5;}
+.vasy-arrow{font-size:24px;color:var(--gold);text-align:center;}
+
+/* ── SCHEDULE ── */
+.week-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:14px 0;}
+.day-card{border-radius:6px;padding:10px 8px;border:1px solid var(--border);background:var(--card);}
+.day-card.off{border-color:rgba(201,168,76,.3);background:rgba(201,168,76,.05);}
+.day-card.work{border-color:rgba(91,143,212,.2);background:rgba(91,143,212,.03);}
+.day-name{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;}
+.day-type{font-size:11px;margin:4px 0;}
+.day-card.off .day-type{color:var(--gold2);}
+.day-card.work .day-type{color:var(--claus-c);}
+.day-tasks{font-size:11px;color:var(--body);line-height:1.55;margin-top:6px;}
+.schedule-phases{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0;}
+.sph{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:12px;text-align:center;}
+.sph-wk{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);}
+.sph-name{font-size:13px;font-weight:600;color:var(--bright);margin:4px 0;}
+.sph-chars{font-family:'Noto Serif SC',serif;font-size:18px;color:var(--gold);letter-spacing:4px;}
+
+/* ── LESSONS ── */
+.lnav{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:16px;}
+.lbtn{width:34px;height:34px;border:1px solid var(--border);background:var(--card);border-radius:5px;cursor:pointer;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);transition:.15s;display:flex;align-items:center;justify-content:center;}
+.lbtn:hover{border-color:var(--gold);color:var(--body);}
+.lbtn.on{background:var(--panel);color:var(--gold2);border-color:var(--gold);}
+.lbtn.p1{border-top:2px solid var(--red);}
+.lbtn.p2{border-top:2px solid var(--gold);}
+.lbtn.p3{border-top:2px solid var(--strat-c);}
+.lbtn.p4{border-top:2px solid var(--claus-c);}
+.l-header{background:linear-gradient(135deg,var(--panel),var(--deep));padding:18px 20px;border-radius:var(--r) var(--r) 0 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:flex-start;}
+.l-wk{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--gold);text-transform:uppercase;letter-spacing:1px;}
+.l-title{font-size:19px;color:var(--bright);margin-top:3px;}
+.l-cn{font-family:'Noto Serif SC',serif;font-size:30px;color:var(--gold2);}
+.l-q{font-style:italic;color:var(--muted);border-left:3px solid var(--gold);padding-left:13px;margin:14px 0;font-size:14px;}
+.char-chip{display:inline-flex;align-items:center;gap:7px;background:var(--panel);border:1px solid var(--border);border-radius:5px;padding:5px 10px;cursor:pointer;transition:.15s;margin:3px;}
+.char-chip:hover{border-color:var(--gold);}
+.cc-c{font-family:'Noto Serif SC',serif;font-size:18px;color:var(--gold2);}
+.cc-pin{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--gold);}
+.cc-m{font-size:11px;color:var(--muted);}
+.insight{background:rgba(196,122,184,.06);border:1px solid rgba(196,122,184,.2);border-radius:var(--r);padding:13px 15px;margin-top:13px;font-size:13px;line-height:1.65;}
+.insight strong{color:var(--sufi-c);}
+
+@media(max-width:600px){
+  .trio,.schedule-phases,.week-grid,.nafs-grid,.sport-grid{grid-template-columns:1fr;}
+  .hdr-glyph{font-size:26px;}
+  .vasy-banner{grid-template-columns:1fr;}
+  .vasy-arrow{transform:rotate(90deg);}
+}
+</style>
+</head>
+<body>
+
+<div class="app-header">
+  <div class="hdr-glyph">兵法</div>
+  <div class="hdr-body">
+    <div class="hdr-title">The Grammar of War — Personal Edition</div>
+    <div class="hdr-sub">Salauat · Sun Tzu · Thirty-Six Stratagems · Clausewitz · Ibn Arabi · Salavat Yulaev</div>
+  </div>
+  <div class="hdr-tags">
+    <span class="htag ht-sun">孫子兵法</span>
+    <span class="htag ht-strat">三十六計</span>
+    <span class="htag ht-claus">Vom Kriege</span>
+    <span class="htag ht-sufi">الجهاد الأكبر</span>
+    <span class="htag ht-bash">Башҡортса</span>
+  </div>
+</div>
+
+<div class="nav">
+  <div class="nav-item on" onclick="go('overview')">概覽 Overview</div>
+  <div class="nav-item" onclick="go('lessons')">課程 16 Weeks</div>
+  <div class="nav-item" onclick="go('flashcards')">字卡 Flashcards</div>
+  <div class="nav-item" onclick="go('stratagems')">三十六計</div>
+  <div class="nav-item" onclick="go('palace')">記憶宮殿 Palace</div>
+  <div class="nav-item" onclick="go('innerwar')">內戰 Inner War</div>
+  <div class="nav-item" onclick="go('sports')">體育 Sports Mode</div>
+  <div class="nav-item" onclick="go('schedule')">計劃 Schedule</div>
+</div>
+
+<div class="main">
+
+<!-- ═══════════ OVERVIEW ═══════════ -->
+<div id="overview" class="sec on">
+  <div class="s-title">The Five Pillars of Your Curriculum</div>
+  <div class="glow glow-gold" style="margin-bottom:16px;">
+    <strong style="color:var(--gold2);">Personal Context:</strong> You are Salauat — named after the Bashkir national hero <strong>Salavat Yulaev</strong>, a Tampa Bay Lightning fan whose hometown team's goalie has a brother who plays in <em>Ufa</em>. Your Bashkir anthropological research, Sufi mystical background, and memory palace systems make you uniquely positioned to read all three war texts simultaneously — not as academic exercise, but as <em>lived strategic philosophy</em>.
+  </div>
+  <div class="trio" style="grid-template-columns:repeat(auto-fill,minmax(175px,1fr));">
+    <div class="trio-box tsun"><h4 class="lsun">Pillar I — Philosophy</h4><div style="font-family:'Noto Serif SC',serif;font-size:20px;color:var(--gold2);margin-bottom:4px;">孫子兵法</div><strong>Art of War</strong><br><span style="font-size:12px;color:var(--muted);">~500 BCE · Principles · 道</span></div>
+    <div class="trio-box tstrat"><h4 class="lstrat">Pillar II — Tactics</h4><div style="font-family:'Noto Serif SC',serif;font-size:20px;color:var(--gold2);margin-bottom:4px;">三十六計</div><strong>36 Stratagems</strong><br><span style="font-size:12px;color:var(--muted);">550–1600 CE · Cunning</span></div>
+    <div class="trio-box tclaus"><h4 class="lclaus">Pillar III — Dialectics</h4><div style="font-family:'Noto Serif SC',serif;font-size:20px;color:var(--gold2);margin-bottom:4px;">戰爭論</div><strong>On War</strong><br><span style="font-size:12px;color:var(--muted);">1832 CE · Politics · Friction</span></div>
+    <div class="trio-box tsufi"><h4 class="lsufi">Pillar IV — The Inner War</h4><div style="font-size:20px;color:var(--sufi-c);margin-bottom:4px;">الجهاد الأكبر</div><strong>Ibn Arabi / Philokalia</strong><br><span style="font-size:12px;color:var(--muted);">Fanā · Nepsis · Nafs</span></div>
+    <div class="trio-box" style="background:rgba(212,146,74,.06);border-left:3px solid var(--bash-c);"><h4 style="color:var(--bash-c);">Pillar V — The Ancestral Bridge</h4><div style="font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--bash-c);margin-bottom:4px;">Башҡортса</div><strong>Bashkir Language</strong><br><span style="font-size:12px;color:var(--muted);">Chinese ↔ Bashkir parallels</span></div>
+  </div>
+
+  <div class="s-title" style="margin-top:20px;">Your Personal Strategic Map</div>
+  <div class="card" style="overflow-x:auto;">
+  <table class="tbl">
+    <thead><tr><th class="th-gold">Concept</th><th class="th-sun">Sun Tzu</th><th class="th-strat">36 Stratagems</th><th class="th-claus">Clausewitz</th><th class="th-sufi">Ibn Arabi</th><th class="th-bash">Bashkir</th></tr></thead>
+    <tbody>
+      <tr><td><strong>The ultimate aim</strong></td><td>Win without fighting</td><td>Survive through cunning</td><td>Achieve the political aim</td><td>Fanā — dissolution of ego</td><td>Батырлыҡ (true heroism)</td></tr>
+      <tr><td><strong>Self-knowledge</strong></td><td>知己 — know yourself first</td><td>Choose the right stratagem for your situation</td><td>Accurate self-assessment prevents overextension</td><td>Muraqaba — watchful self-examination</td><td>Үҙеңде бел (know yourself)</td></tr>
+      <tr><td><strong>On chaos</strong></td><td>Formlessness — no fixed form to attack</td><td>Fish in troubled waters (混水摸魚)</td><td>Friction is universal; genius works through it</td><td>Hayra (bewilderment) is the path to clarity</td><td>Буранда батыр сыға (heroes emerge in blizzards)</td></tr>
+      <tr><td><strong>Decisive moment</strong></td><td>Strike only when 勢 (momentum) is with you</td><td>Time the stratagem to the situation's phase</td><td>The Kulminationspunkt — know when to stop</td><td>The moment of Waqt (present-moment awareness)</td><td>Ваҡыт (the right time)</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<!-- ═══════════ LESSONS ═══════════ -->
+<div id="lessons" class="sec">
+  <div class="s-title">16-Week Navigator</div>
+  <div class="lnav" id="lnav"></div>
+  <div id="lcontent"></div>
+</div>
+
+<!-- ═══════════ FLASHCARDS ═══════════ -->
+<div id="flashcards" class="sec">
+  <div class="s-title">Character Flashcards 漢字 · باشҡортса · Lorayne System</div>
+  <div class="fc-bar">
+    <select id="fcWk" class="btn" onchange="renderFC()" style="font-size:10px;">
+      <option value="all">All Characters</option>
+      <option value="1">Wk 1 — Conflict 戰爭</option>
+      <option value="2">Wk 2 — Five Factors 五事</option>
+      <option value="3">Wk 3 — Void &amp; Form 虛實</option>
+      <option value="4">Wk 4 — Moral Force 氣志</option>
+      <option value="5">Wk 5 — Leadership 將帥</option>
+      <option value="6">Wk 6 — Intelligence 用間</option>
+      <option value="7">Wk 7 — Deception 詭道</option>
+      <option value="8">Wk 8 — Strike 重心</option>
+      <option value="9">Wk 9 — Defence 防守</option>
+      <option value="10">Wk 10 — Momentum 勢</option>
+      <option value="11">Wk 11 — Terrain 地形</option>
+      <option value="12">Wk 12 — Logistics 後勤</option>
+      <option value="13">Wk 13 — Politics 政治</option>
+      <option value="14">Wk 14 — People 民族</option>
+    </select>
+    <div class="fc-toggles">
+      <button class="btn active" id="btnBash" onclick="toggleBash()">🏔 Bashkir</button>
+      <button class="btn active" id="btnLory" onclick="toggleLory()">🧠 Lorayne</button>
+      <button class="btn" onclick="flipAll()">↩ Flip All</button>
+      <button class="btn" onclick="resetFC()">↺ Reset</button>
+    </div>
+    <span id="fcCt" style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);"></span>
+  </div>
+  <div class="fc-grid show-bash show-lory" id="fcgrid"></div>
+</div>
+
+<!-- ═══════════ STRATAGEMS ═══════════ -->
+<div id="stratagems" class="sec">
+  <div class="s-title">三十六計 The Thirty-Six Stratagems</div>
+  <div class="fc-bar" style="margin-bottom:14px;flex-wrap:wrap;">
+    <button class="btn active" onclick="fstrat('all',this)">All 36</button>
+    <button class="btn" onclick="fstrat('set1',this)" style="color:#c0392b;">勝 Winning</button>
+    <button class="btn" onclick="fstrat('set2',this)" style="color:var(--gold);">敵 Enemy</button>
+    <button class="btn" onclick="fstrat('set3',this)" style="color:var(--strat-c);">攻 Attack</button>
+    <button class="btn" onclick="fstrat('set4',this)" style="color:var(--claus-c);">混 Chaos</button>
+    <button class="btn" onclick="fstrat('set5',this)" style="color:var(--sufi-c);">並 Allied</button>
+    <button class="btn" onclick="fstrat('set6',this)" style="color:var(--muted);">敗 Desperate</button>
+    <button class="btn active" id="spBtn" onclick="toggleSports()" style="color:var(--sports-c);">🏒 Sports Mode</button>
+  </div>
+  <div class="strat-grid" id="stratgrid"></div>
+</div>
+
+<!-- ═══════════ MEMORY PALACE ═══════════ -->
+<div id="palace" class="sec">
+  <div class="s-title">Belaya River Memory Palace · 記憶宮殿</div>
+  <div class="glow glow-bash">
+    <strong style="color:var(--bash-c);">Nested Hearth Architecture:</strong> Bizhbulyak (personal anchor) → Ufa/Өфө (cultural homeland) → Republic of Bashkortostan (anthropological layer). Ten stations. Each anchors one Clausewitz concept, one Sun Tzu chapter, one stratagem, and key characters in both Chinese and Bashkir. <em>Click any station to expand.</em>
+  </div>
+  <div class="river" id="palacelist"></div>
+</div>
+
+<!-- ═══════════ INNER WAR ═══════════ -->
+<div id="innerwar" class="sec">
+  <div class="s-title">الجهاد الأكبر — The Inner War</div>
+  <div class="glow glow-sufi">
+    <strong style="color:var(--sufi-c);">The Greatest Jihad:</strong> Ibn Arabi teaches that the outer battles described by Sun Tzu and Clausewitz are reflections of the supreme inner conflict — the war against the <em>nafs</em> (self/ego). The Philokalia's Eastern Christian tradition of <em>nepsis</em> (watchfulness) and <em>hesychia</em> (stillness) maps directly onto the same battlefield. Every strategic concept in this curriculum has an inner counterpart.
+  </div>
+
+  <div class="s-title" style="margin-top:20px;">The Five Stages of the Nafs — مراتب النفس</div>
+  <div class="nafs-grid">
+    <div class="nafs-card"><div class="nafs-ar">النفس الأمارة</div><div class="nafs-name">Nafs al-Ammara</div><div class="nafs-tr">The Commanding Self</div><div class="nafs-desc">The ego in its raw, uncontrolled state — driven by passion, appetite, and reactive fury. The stage of the <em>beast</em> within. Clausewitz's "primordial violence" of the Trinity lives here. Sun Tzu says: the commander who acts from anger loses. This nafs IS that anger.</div><div class="nafs-par">战争 zhànzhēng — the war stage. Sun Tzu: "He who knows when to fight and when not to fight will be victorious." This nafs does not know.</div></div>
+    <div class="nafs-card"><div class="nafs-ar">النفس اللوامة</div><div class="nafs-name">Nafs al-Lawwama</div><div class="nafs-tr">The Self-Reproaching Self</div><div class="nafs-desc">The soul that has awakened to its faults and wars against them — the stage of internal friction. This corresponds to Clausewitz's <em>Friktion</em>: you know what you should do but execution is difficult. The Philokalia calls this <em>penthos</em> — holy sorrow over one's state.</div><div class="nafs-par">虛實 xū shí — the Void and Solid stage. You begin to see your own 虛 (hollow points). The discipline of 嚴 (strictness) applied inward.</div></div>
+    <div class="nafs-card"><div class="nafs-ar">النفس الملهمة</div><div class="nafs-name">Nafs al-Mulhama</div><div class="nafs-tr">The Inspired Self</div><div class="nafs-desc">The soul receiving divine inspiration — flashes of intuition that cut through the fog. Clausewitz's <em>Coup d'œil</em> (the swift, accurate situational glance of the genius) is the military expression of this stage. Sun Tzu's 智 (wisdom) as a commander virtue lives here.</div><div class="nafs-par">知彼知己 — knowing arises naturally at this stage. Intelligence is no longer effortful; it flows. The military genius and the mystic share this capacity.</div></div>
+    <div class="nafs-card"><div class="nafs-ar">النفس المطمئنة</div><div class="nafs-name">Nafs al-Mutma'inna</div><div class="nafs-tr">The Tranquil Self</div><div class="nafs-desc">Victory. The soul at peace — the station of <em>fanā</em> (annihilation) and <em>baqā</em> (subsistence in God). This is Sun Tzu's supreme commander who wins without fighting. Clausewitz's ideal: war perfectly subordinated to political aim, then laid aside. St. Maximos: <em>apatheia</em> — not passionlessness but passions mastered.</div><div class="nafs-par">不戰而屈人之兵 — "Subdue the enemy without fighting." The Mutma'inna soul does not need to fight. Its very presence resolves the conflict.</div></div>
+    <div class="nafs-card"><div class="nafs-ar">الفناء</div><div class="nafs-name">Fanā</div><div class="nafs-tr">Annihilation of the Ego</div><div class="nafs-desc">The total dissolution of the separate self in the Divine Reality. Ibn Arabi in the <em>Futūḥāt</em>: the perfect man (<em>al-insān al-kāmil</em>) is the supreme strategist because he has no personal agenda — he reflects Reality directly. His actions are perfectly calibrated because the ego's distortions are absent.</div><div class="nafs-par">道可道，非常道 — "The Tao that can be named is not the eternal Tao." Fanā is the military-spiritual state of being the Tao itself, not merely following it.</div></div>
+  </div>
+
+  <div class="s-title" style="margin-top:20px;">Cross-Tradition Parallels — The War Within</div>
+  <div class="card" style="overflow-x:auto;">
+  <table class="tbl">
+    <thead><tr><th class="th-sufi">Sufi / Ibn Arabi</th><th class="th-gold">Philokalia / Orthodox</th><th class="th-sun">Sun Tzu 孫子</th><th class="th-claus">Clausewitz</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Nafs al-Ammara</strong><br>Commanding ego</td><td><strong>Logismoi</strong><br>The intrusive thoughts / passions</td><td>The angry ruler who fights from emotion — certain defeat</td><td>The passion element of the Trinity run amok — uncontrolled war</td></tr>
+      <tr><td><strong>Muraqaba</strong><br>Watchful self-observation</td><td><strong>Nepsis</strong><br>Sobriety / watchfulness of the nous</td><td>知己 — the ongoing self-assessment of the Five Factors</td><td>Accurate intelligence about one's own forces — overcoming the Fog of War internally</td></tr>
+      <tr><td><strong>Dhikr</strong><br>Remembrance — anchoring to presence</td><td><strong>Prayer of the Heart</strong><br>Hesychasm — stillness as weapon</td><td>The commander who maintains 氣 (morale/spirit) in his troops through presence</td><td>The quality of character that holds steady under the sensuous impressions of the battlefield</td></tr>
+      <tr><td><strong>Tawakkul</strong><br>Trust in God after full effort</td><td><strong>Kenosis</strong><br>Self-emptying — acting without ego-attachment</td><td>走為上 — running away when that is the correct action, without shame</td><td>The commander who can retreat tactically without psychological collapse</td></tr>
+      <tr><td><strong>Fanā + Baqā</strong><br>Die to self, then subsist in God</td><td><strong>Theōsis</strong><br>Deification — union with Divine energies</td><td>The supreme commander who has no fixed form — 無形 (wu xing)</td><td>The military genius — functioning beyond rules, as pure judgment incarnated</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="s-title" style="margin-top:20px;">The Bashkir Sufi Dimension — Накшбандийа</div>
+  <div class="glow glow-bash">
+    <strong style="color:var(--bash-c);">The Naqshbandi Order in Bashkortostan:</strong> The dominant Sufi brotherhood among the Bashkir people has historically been the <strong>Naqshbandiyya</strong> — the order of "the engravers," whose name comes from <em>naqsh</em> (inscription/engraving of the Divine Name on the heart). Their method: silent dhikr, rigorous self-examination, and presence in the moment of action. This is the Bashkir warrior-mystic tradition — the same soil that produced Salavat Yulaev.<br><br>
+    <strong>Key insight:</strong> The Bashkir word for <em>soul/self</em> is <strong>йән (yän)</strong> — related to the Turkish <em>can</em> (life/soul). The Arabic <em>nafs</em>, the Chinese <em>心 (xīn, heart-mind)</em>, and the Bashkir <em>йән</em> are three words for the same battlefield.
+  </div>
+</div>
+
+<!-- ═══════════ SPORTS MODE ═══════════ -->
+<div id="sports" class="sec">
+  <div class="s-title">體育謀略 — Sports Strategy Mode</div>
+  <div class="glow glow-sports">
+    <strong style="color:var(--sports-c);">The Memory Palace Betting Method:</strong> You anchor picks to personal meaning and symbolic resonance — applying the same spatial-narrative encoding that drives your language learning. This section maps the strategic concepts from all three war texts directly onto sports analysis frameworks, giving your intuitions a rigorous vocabulary.
+  </div>
+
+  <div class="s-title" style="margin-top:20px;">The Vasilevskiy Bridge 🏒 Tampa Bay ↔ Уфа</div>
+  <div class="vasy-banner">
+    <div class="vasy-side">
+      <div class="pill pill-sports" style="margin-bottom:6px;">Tampa Bay Lightning ⚡</div>
+      <h3>Andrei Vasilevskiy</h3>
+      <p style="color:var(--claus-c);margin-bottom:6px;">Андрей Василевский</p>
+      <p>Multiple Stanley Cup champion goalie. His defence embodies Clausewitz: the stronger form of war. He doesn't stop every shot — he controls the game's momentum (勢 shì). The Lightning's attacking play flows from his defensive 道 (foundation).</p>
+      <div class="pill pill-claus" style="margin-top:8px;">Defence is the Stronger Form</div>
+    </div>
+    <div class="vasy-arrow">⇌</div>
+    <div class="vasy-side">
+      <div class="pill pill-bash" style="margin-bottom:6px;">ХК Салауат Юлаев 🐴</div>
+      <h3>Alexei Vasilevskiy</h3>
+      <p style="color:var(--bash-c);margin-bottom:6px;">Алексей Василевский</p>
+      <p>Plays for Salavat Yulaev — the team named after YOUR namesake, in YOUR ancestral city of Ufa. This is your personal Schwerpunkt: one family bridges Tampa Bay and Bashkortostan. Every Lightning game becomes a Ufa connection. Every Salavat Yulaev result connects to home.</p>
+      <div class="pill pill-bash" style="margin-top:8px;">Your Personal Centre of Gravity</div>
+    </div>
+  </div>
+
+  <div class="s-title" style="margin-top:20px;">War Concepts → Betting Analysis Framework</div>
+  <div class="sport-grid">
+    <div class="sport-card"><div class="sp-concept">Clausewitz — Schwerpunkt</div><div class="sp-title">Centre of Gravity Analysis</div><div class="sp-war">The hub of all power and movement</div><div class="sp-bet">Identify the 1–2 players or matchups that determine the game. Who is the Schwerpunkt tonight? A goalie on a hot streak, a dominant centre in a favourable matchup, a QB facing a depleted secondary.</div><div class="sp-example">🏒 Vasilevskiy as Centre of Gravity: when he's locked in (SV% above .930), the Lightning's offensive system flows freely. Track his last 5 starts, not his season average.</div></div>
+    <div class="sport-card"><div class="sp-concept">Clausewitz — Friktion</div><div class="sp-title">Friction Factors</div><div class="sp-war">Everything is harder than it looks</div><div class="sp-bet">Back-to-back games, cross-country travel, short rest after overtime. These are friction — they degrade execution below what the stats suggest. A team playing their 4th game in 6 nights has massive friction built up.</div><div class="sp-example">🏀 NBA: West Coast teams on back-to-backs in Eastern time zones face maximum friction. The numbers rarely account for this fully.</div></div>
+    <div class="sport-card"><div class="sp-concept">Clausewitz — Nebel des Krieges</div><div class="sp-title">The Fog of War</div><div class="sp-war">Information is always incomplete</div><div class="sp-bet">Late injury scratches, uncertain line combinations, undisclosed illness, coaching adjustments the public can't see. The sharp bettor treats all injury reports as partial fog. Wait for the final lineup confirmation before pulling the trigger.</div><div class="sp-example">🏒 NHL: Morning skate reports are deliberately vague. The actual lineup is your intelligence. Learn to read participation vs. limited participation vs. absent.</div></div>
+    <div class="sport-card"><div class="sp-concept">Sun Tzu — 知彼知己</div><div class="sp-title">Know Enemy, Know Self</div><div class="sp-war">100 battles, 100 victories</div><div class="sp-bet">Know the team's identity deeply (know enemy) AND know your own bet's true probability vs. the line (know self). Most bettors only do one. Sun Tzu demands both. What is your actual edge here — or are you operating on bias?</div><div class="sp-example">Memory Palace bet anchor: Assign each game a specific station on your Belaya River palace. The bet must have a vivid strategic story to be placed.</div></div>
+    <div class="sport-card"><div class="sp-concept">Sun Tzu — 勢 Shì</div><div class="sp-title">Momentum / Strategic Energy</div><div class="sp-war">The shape of water finding its course</div><div class="sp-bet">Teams carry 勢 (momentum) across games. A team that won 5 of last 6 has accumulated 勢. A team after a humiliating home loss has negative 勢. This is not captured in season stats. Weight recent results heavily.</div><div class="sp-example">🏒 Playoff hockey: the team that won the last game has enormous 勢 advantage. Home/away matters less in tight series than psychological momentum.</div></div>
+    <div class="sport-card"><div class="sp-concept">Sun Tzu — 五事</div><div class="sp-title">The Five Factors Pre-Game</div><div class="sp-war">Assess these before every decision</div><div class="sp-bet"><strong>道</strong> Team chemistry/culture · <strong>天</strong> Rest/timing/home-away · <strong>地</strong> Home ice/court advantage · <strong>將</strong> Coaching matchup · <strong>法</strong> System/pace compatibility. Run this 5-factor pre-game before any bet. If 3+ factors favour one side, the edge is real.</div><div class="sp-example">🎯 Kalshi/PrizePicks: Use the Five Factors to assess player prop legs. Is the player's 將 (usage/coaching role) stable? Is 天 (back-to-back/venue) favourable?</div></div>
+    <div class="sport-card"><div class="sp-concept">Stratagem #4 — 以逸待勞</div><div class="sp-title">Rest vs. Labour</div><div class="sp-war">Bet the rested team</div><div class="sp-bet">The most actionable stratagem for betting: the well-rested team vs. the one playing their second game in two nights. Track rest edges systematically. The market often underprices rest advantages, especially mid-season.</div><div class="sp-example">⚡ Lightning specific: Tampa often starts slowly after long road trips. Fade them first home game back — they need a game to recover 勢.</div></div>
+    <div class="sport-card"><div class="sp-concept">Stratagem #6 — 聲東擊西</div><div class="sp-title">Fade the Public</div><div class="sp-war">Make noise in the East, strike West</div><div class="sp-bet">The public bets the glamour teams, the big names, the recent hot streaks loudly. Sharp money moves quietly in the other direction. When 75%+ of bets are on one side, investigate the other. The noise is East; the value is West.</div><div class="sp-example">🏈 NFL: Public hammers marquee prime-time teams. The overlooked road team playing their most complete football is often the 聲東擊西 play.</div></div>
+    <div class="sport-card"><div class="sp-concept">Stratagem #36 — 走為上</div><div class="sp-title">Know When to Walk Away</div><div class="sp-war">Running away is the best stratagem</div><div class="sp-bet">This is your Kulminationspunkt rule: cash out live bets when ahead, don't chase losses, walk away from a bad day. Every bettor who ignores Stratagem #36 eventually destroys the bankroll they built with the other 35. This IS the most important stratagem.</div><div class="sp-example">🎯 Chalkboard/Underdog: Set a session limit. When you hit it — win or lose — 走為上. The best play of the day is often the one you didn't make.</div></div>
+  </div>
+</div>
+
+<!-- ═══════════ SCHEDULE ═══════════ -->
+<div id="schedule" class="sec">
+  <div class="s-title">我的學習計劃 — Personal Study Schedule</div>
+  <div class="glow glow-gold">
+    <strong style="color:var(--gold2);">Built around your life:</strong> Mon/Tue off from Yaamava → Deep study days. Wed–Sun working → Short daily maintenance sessions. This schedule respects the <em>rhythm of your actual life</em>, not an ideal one. Sun Tzu: "The wise commander adapts to circumstances."
+  </div>
+
+  <div class="s-title" style="margin-top:18px;">Weekly Rhythm</div>
+  <div class="week-grid">
+    <div class="day-card off">
+      <div class="day-name">Monday</div>
+      <div class="day-type">🏔 Deep Study Day 1</div>
+      <div class="day-tasks">New lesson content (1 full week's material). Flashcard session: 20 new characters. Memory palace update — add week's stations. Salavat Yulaev or Inner War reading if Phase IV.</div>
+    </div>
+    <div class="day-card off">
+      <div class="day-name">Tuesday</div>
+      <div class="day-type">🔄 Review + Drill Day</div>
+      <div class="day-tasks">Flashcard review: all previous week's cards. Sports Mode analysis: apply war concept to upcoming game. Write 5 Bashkir ↔ Chinese character pairs. Read one stratagem + its case study.</div>
+    </div>
+    <div class="day-card work">
+      <div class="day-name">Wednesday</div>
+      <div class="day-type">⚡ 15-Min Maintenance</div>
+      <div class="day-tasks">Before work: 10 flashcard flips. One stratagem read. Single character stroke practice. Recite this week's memory palace station.</div>
+    </div>
+    <div class="day-card work">
+      <div class="day-name">Thursday</div>
+      <div class="day-type">⚡ 15-Min Maintenance</div>
+      <div class="day-tasks">Evening: Read this week's Clausewitz passage (3–5 paragraphs from your uploaded PDFs). Connect to Sun Tzu parallel. Note one insight in journal.</div>
+    </div>
+    <div class="day-card work">
+      <div class="day-name">Friday</div>
+      <div class="day-type">⚡ 15-Min Maintenance</div>
+      <div class="day-tasks">Before work: Inner War reflection. Which nafs stage was dominant this week? Which stratagem did you use in real life? Write one sentence in Chinese.</div>
+    </div>
+    <div class="day-card work">
+      <div class="day-name">Saturday</div>
+      <div class="day-type">⚡ Evening Wind-Down</div>
+      <div class="day-tasks">After work: Sports Mode — review the week's games through war concepts. Did 以逸待勞 hold? What was the Schwerpunkt of the week's biggest game?</div>
+    </div>
+    <div class="day-card work">
+      <div class="day-name">Sunday</div>
+      <div class="day-type">🔮 Weekly Synthesis</div>
+      <div class="day-tasks">10-min review: What concept clicked this week? What is blurry? Note 3 characters by memory without looking. Prep Monday's deep study by reading next week's overview card.</div>
+    </div>
+  </div>
+
+  <div class="s-title" style="margin-top:20px;">16-Week Milestone Map</div>
+  <div class="schedule-phases">
+    <div class="sph"><div class="sph-wk">Weeks 1–4</div><div class="sph-name">Foundations</div><div class="sph-chars">道天地將法</div><div style="font-size:11px;color:var(--muted);margin-top:6px;">What is War? · 32 characters · First 4 palace stations</div></div>
+    <div class="sph"><div class="sph-wk">Weeks 5–8</div><div class="sph-name">The Commander</div><div class="sph-chars">智勇謀將</div><div style="font-size:11px;color:var(--muted);margin-top:6px;">Leadership · Intelligence · 32 chars · Stations 5–6</div></div>
+    <div class="sph"><div class="sph-wk">Weeks 9–12</div><div class="sph-name">Force & Friction</div><div class="sph-chars">勢守攻地</div><div style="font-size:11px;color:var(--muted);margin-top:6px;">Terrain · Logistics · 32 chars · Stations 7–8</div></div>
+    <div class="sph"><div class="sph-wk">Weeks 13–16</div><div class="sph-name">Synthesis</div><div class="sph-chars">政和民創</div><div style="font-size:11px;color:var(--muted);margin-top:6px;">Politics · People's War · Your own 37th Stratagem</div></div>
+  </div>
+
+  <div class="glow glow-sufi" style="margin-top:16px;">
+    <strong style="color:var(--sufi-c);">The Capstone (Week 16):</strong> Write your personal <strong>三十七計 (37th Stratagem)</strong> — a four-character idiom encoding a strategic principle from your own life. Compose it in Chinese, annotate it in Bashkir, and place it as the final station of your Memory Palace at the Republic border. This is the moment where Sun Tzu, Clausewitz, Ibn Arabi, and Salavat Yulaev all speak through <em>your</em> voice.
+  </div>
+</div>
+
+</div><!-- /main -->
+
+<script>
+// ═══ DATA ═══════════════════════════════════════════════
+
+const chars = [
+  {ch:"戰",py:"zhàn",mean:"War / Battle",strk:16,wk:1,bash:"hуғыш (huğış)",lory:"JOHN Wayne in full WAR-paint swinging a giant CHAIN",major:"6-2: Chain (ch=6, n=2)"},
+  {ch:"爭",py:"zhēng",mean:"Struggle",strk:8,wk:1,bash:"көрәш (köräş)",lory:"A CHAIN (爭 sounds like 'cheng') pulled between two warriors — neither yields",major:"6-2: same chain"},
+  {ch:"兵",py:"bīng",mean:"Soldier",strk:7,wk:1,bash:"яугир (yawgir)",lory:"BING Crosby in full medieval ARMOR playing 'White Christmas' on the battlefield",major:"9: Bing (b=9)"},
+  {ch:"勝",py:"shèng",mean:"Victory",strk:12,wk:1,bash:"еңеү (yeñew)",lory:"SHENG-ing (SINGING) at the top of a VICTORY podium, voice cracking from joy",major:"6-2: Shin (sh=6, n=2)"},
+  {ch:"敗",py:"bài",mean:"Defeat",strk:11,wk:1,bash:"еңелеү (yeñeléw)",lory:"A BAT (BÀI) smashing a golden coin (貝) to pieces — defeat destroys wealth",major:"9: Bat (b=9)"},
+  {ch:"國",py:"guó",mean:"Nation / State",strk:8,wk:1,bash:"дәүләт (däwlät)",lory:"A GOAT (guó sounds like 'guo') with a SWORD standing guard inside a walled city",major:"7: Goo (g=7)"},
+  {ch:"死",py:"sǐ",mean:"Death",strk:6,wk:1,bash:"үлем (ülem)",lory:"A SIEVE (sǐ) with all the life drained out — bones visible through the mesh",major:"0: S (s=0)"},
+  {ch:"生",py:"shēng",mean:"Life / Survive",strk:5,wk:1,bash:"тормош (tormoş)",lory:"SHENG — a SHIN kicking through the earth, a plant bursting upward",major:"6-2: Shin"},
+  {ch:"道",py:"dào",mean:"Way / Moral Law",strk:12,wk:2,bash:"юл (yul)",lory:"The DOW Jones ticker tape rolling down an eternal Taoist PATH through mist",major:"1: Tie/Dew (d=1)"},
+  {ch:"天",py:"tiān",mean:"Heaven / Sky",strk:4,wk:2,bash:"күк (kük)",lory:"A TIN roof stretching into the sky — HEAVEN is the TIN ceiling of the world",major:"12: Tin (t=1, n=2)"},
+  {ch:"地",py:"dì",mean:"Earth / Ground",strk:6,wk:2,bash:"ер (yer)",lory:"DEW on the DIRT — EARTH weeps dew each morning, marking itself",major:"1: Dew (d=1)"},
+  {ch:"將",py:"jiàng",mean:"General / Leader",strk:11,wk:2,bash:"батыр (batır)",lory:"JIANG Zemin in full battle armor, hand raised, feeding his troops from a massive bowl",major:"6-2: Chain"},
+  {ch:"法",py:"fǎ",mean:"Method / Law",strk:8,wk:2,bash:"ҡанун (qanun)",lory:"A FAN (fǎ) made of LAW BOOKS — the method fans out from the law's spine",major:"8: Fan (f=8)"},
+  {ch:"智",py:"zhì",mean:"Wisdom",strk:12,wk:2,bash:"аҡыл (aqıl)",lory:"A SHEET of knowledge unrolled under the SUN — wisdom illuminated",major:"6: Sheet/Jet"},
+  {ch:"信",py:"xìn",mean:"Trust / Integrity",strk:9,wk:2,bash:"ышаныс (ışanıs)",lory:"SHIN-ing armor — a person who SHINES earns trust, their word as bright as polished steel",major:"0: Sin (x≈s=0)"},
+  {ch:"嚴",py:"yán",mean:"Strictness",strk:20,wk:2,bash:"ҡаты (qatı)",lory:"A YAWN stifled by a STERN cliff face — you YAWN and the mountain glares you strict",major:"2: Nun (n=2)"},
+  {ch:"虛",py:"xū",mean:"Empty / Void",strk:11,wk:3,bash:"буш (buş)",lory:"A SHOE (xū) that is completely hollow — you reach in and there is nothing",major:"0: Sue (x≈s=0)"},
+  {ch:"實",py:"shí",mean:"Full / Solid",strk:14,wk:3,bash:"тулы (tulı)",lory:"A SHOE full of GOLD coins — packed so tight it bulges at the seams",major:"60: Cheese (sh=6, s=0)"},
+  {ch:"形",py:"xíng",mean:"Shape / Form",strk:7,wk:3,bash:"форма (forma)",lory:"SHING (a kung-fu SWING) — the shape of the blade defines its form in motion",major:"6-2: Sheen"},
+  {ch:"變",py:"biàn",mean:"Change",strk:23,wk:3,bash:"үҙгәреш (üzgäreş)",lory:"BEN (the clock tower) suddenly changing to a DIFFERENT shape — shocking transformation",major:"92: Pan (p=9,n=2)"},
+  {ch:"計",py:"jì",mean:"Plan / Calculate",strk:9,wk:3,bash:"иҫәп (isäp)",lory:"JEE! — JEEP rolls across a map — the JEEP IS the plan rolling out",major:"6: Jaw/Jaw"},
+  {ch:"謀",py:"móu",mean:"Scheme / Strategy",strk:16,wk:3,bash:"хәйлә (xäylä)",lory:"A MOO-ing COW drawing a WAR MAP in the mud with its hoof",major:"3: Ma (m=3)"},
+  {ch:"知",py:"zhī",mean:"Know",strk:8,wk:3,bash:"белеү (belew)",lory:"A ZHEEtah (CHEETAH) at a CHALKBOARD — knows the prey's every move",major:"6: Shoe"},
+  {ch:"察",py:"chá",mean:"Observe / Examine",strk:14,wk:3,bash:"күҙәтеү (küzätew)",lory:"CHA-CHA dancing detective with magnifying glass — OBSERVING every step",major:"6: Shoe"},
+  {ch:"氣",py:"qì",mean:"Spirit / Morale",strk:10,wk:4,bash:"рух (ruх)",lory:"A CHEESE (qì sounds like 'chi') STEAMING with vital force — the vapour IS the spirit",major:"70: Gas (g=7,s=0)"},
+  {ch:"勇",py:"yǒng",mean:"Courage",strk:9,wk:4,bash:"батырлыҡ (batırlıq)",lory:"YONG — YANKING a sword from a stone UNDERWATER — pure courage required",major:"2: Noah"},
+  {ch:"志",py:"zhì",mean:"Will / Aspiration",strk:7,wk:4,bash:"теләк (teläk)",lory:"A SHEET with your GOAL written on it PINNED to your HEART with an arrow",major:"6: Sheet"},
+  {ch:"心",py:"xīn",mean:"Heart / Mind",strk:4,wk:4,bash:"йөрәк (yöräk)",lory:"SHIN-ing heart — your shining SHIN is your heart when you run toward what you love",major:"0: Sin"},
+  {ch:"帥",py:"shuài",mean:"Commander-in-Chief",strk:9,wk:5,bash:"башлыҡ (başlıq)",lory:"SHWATTING flies from the command tent — the COMMANDER is always moving decisively",major:"60: Shwat"},
+  {ch:"才",py:"cái",mean:"Talent / Ability",strk:3,wk:5,bash:"талант (talant)",lory:"A tiny SEED (cái = sprout) erupting into a TALENT SHOW stage overnight",major:"7: Cow"},
+  {ch:"決",py:"jué",mean:"Decide / Resolve",strk:7,wk:5,bash:"ҡарар (qarar)",lory:"JEWEL dropped into water — the DECISIVE SPLASH — no taking it back",major:"60: Shoe"},
+  {ch:"斷",py:"duàn",mean:"Cut / Decisive",strk:18,wk:5,bash:"ҡисем (qisem)",lory:"DWAN (Dawn) cutting silk with one AXE STROKE — the decisive cut at dawn",major:"12: Tin"},
+  {ch:"間",py:"jiān",mean:"Gap / Spy",strk:12,wk:6,bash:"сукмак (suqmaq)",lory:"JEANS with a spy CAMERA in the pocket — SPYING through the gap in the fabric",major:"6-2: Chain"},
+  {ch:"密",py:"mì",mean:"Secret",strk:11,wk:6,bash:"серле (serle)",lory:"BEES in a SECRET MOUNTAIN CAVE — you hear them but cannot find the hive",major:"3: Ma/Me"},
+  {ch:"情",py:"qíng",mean:"Intelligence / Feeling",strk:11,wk:6,bash:"мәғлүмәт (mäğlümät)",lory:"CHING! — a BELL rings and FEELING floods the heart — intelligence from sensation",major:"7-2: Gun"},
+  {ch:"報",py:"bào",mean:"Report / Intelligence",strk:12,wk:6,bash:"хәбәр (xäbär)",lory:"A BOW-tie detective slapping a REPORT on the table — urgent intelligence delivered",major:"9: Pa/Bow"},
+  {ch:"詭",py:"guǐ",mean:"Deceit / Crafty",strk:13,wk:7,bash:"алдауысы (aldawısı)",lory:"GHOST (鬼 = guǐ ghost) WHISPERING LIES at a strategy meeting — crafty spirit",major:"7: Kay/Guy"},
+  {ch:"誘",py:"yòu",mean:"Lure / Entice",strk:14,wk:7,bash:"юлдан яҙыу (yuldan yazıw)",lory:"YO! — YOU being LURED by a giant GLOWING FISH HOOK into enemy territory",major:"2: New"},
+  {ch:"隱",py:"yǐn",mean:"Hidden / Conceal",strk:17,wk:7,bash:"йәшереү (yäşerew)",lory:"YEN notes HIDDEN in the wall — wealth (and danger) concealed in the structure itself",major:"2: Inn"},
+  {ch:"示",py:"shì",mean:"Show / Demonstrate",strk:5,wk:7,bash:"күрһәтеү (kürhätew)",lory:"A SHOE placed on an ALTAR — here, look at this — displayed for all to see",major:"60: Shoe"},
+  {ch:"擊",py:"jī",mean:"Strike / Attack",strk:17,wk:8,bash:"бәреү (bärew)",lory:"JEEP running into a wall at full speed — the DECISIVE STRIKE — irreversible",major:"6: Jaw"},
+  {ch:"要",py:"yào",mean:"Essential / Vital Point",strk:9,wk:8,bash:"мөhим (möhim)",lory:"YOW! — touching the VITAL NERVE — YOW is the sound of striking the essential point",major:"2: New"},
+  {ch:"重",py:"zhòng",mean:"Heavy / Important",strk:9,wk:8,bash:"ауыр (awır)",lory:"ZHONG — JOHN carrying a HEAVY STONE marked IMPORTANT — straining with its weight",major:"6-2: Chain"},
+  {ch:"破",py:"pò",mean:"Break / Destroy",strk:10,wk:8,bash:"ватыу (watıw)",lory:"POW! A STONE being SPLIT by one FIST — the character itself breaks open",major:"9: Pow"},
+  {ch:"守",py:"shǒu",mean:"Defend / Guard",strk:6,wk:9,bash:"hаҡлау (haqlaw)",lory:"A SHOE guarding a HOUSE — the sole of the shoe defending the threshold all night",major:"60: Show"},
+  {ch:"防",py:"fáng",mean:"Prevention / Defence",strk:7,wk:9,bash:"ҡурсыу (qursaw)",lory:"FANG-ed serpent coiled around the FORTRESS — the defensive bite prevents entry",major:"8-2: Fan"},
+  {ch:"城",py:"chéng",mean:"City / Wall",strk:9,wk:9,bash:"ҡала (qala)",lory:"CHAIN-gang building WALLS — the city wall built by the prisoner's labour",major:"6-2: Chain"},
+  {ch:"險",py:"xiǎn",mean:"Dangerous Pass",strk:16,wk:9,bash:"куркыныс (qurqınıs)",lory:"SHEEN of ICE on a MOUNTAIN PASS — beautiful and deadly — the险 place",major:"0-2: Sin"},
+  {ch:"勢",py:"shì",mean:"Momentum / Power",strk:13,wk:10,bash:"ынтылыш (ıntılış)",lory:"SHEET of water RUSHING downhill — the unstoppable momentum of the flood",major:"60: Sheet"},
+  {ch:"衰",py:"shuāi",mean:"Decline / Wither",strk:10,wk:10,bash:"кимеү (kimew)",lory:"A SWEATER (衰 = shuāi) unraveling thread by thread — visible decline, slow and irreversible",major:"60: Shoe"},
+  {ch:"疲",py:"pí",mean:"Tired / Weary",strk:10,wk:10,bash:"арыу (arıw)",lory:"A PIE that's completely DEFLATED — all the filling gone, the crust sagging with exhaustion",major:"9: Pie"},
+  {ch:"逸",py:"yì",mean:"Rest / At Ease",strk:11,wk:10,bash:"ял (yal)",lory:"A YAK (yì) lying on its back in a meadow, COMPLETELY at rest — not a care in the world",major:"2: New"},
+  {ch:"山",py:"shān",mean:"Mountain",strk:3,wk:11,bash:"тау (taw)",lory:"SHAN — THREE PEAKS visible from a TRAIN — mountain, mountain, mountain",major:"6-2: Chain"},
+  {ch:"水",py:"shuǐ",mean:"Water / River",strk:4,wk:11,bash:"hыу (hıw)",lory:"SWIRLING water — the character IS flowing water, its strokes moving like a river",major:"60: Shoe"},
+  {ch:"林",py:"lín",mean:"Forest",strk:8,wk:11,bash:"урман (urman)",lory:"LEAN — TWO TREES leaning together — a forest begins with two leaning trees",major:"52: Lion"},
+  {ch:"路",py:"lù",mean:"Road / Path",strk:13,wk:11,bash:"юл (yul)",lory:"A LUGE racing down a mountain ROAD — the path of inevitability, fast and fixed",major:"50: Lace"},
+  {ch:"糧",py:"liáng",mean:"Grain / Provisions",strk:18,wk:12,bash:"аҙыҡ (azıq)",lory:"LEAN soldiers measuring out their last GRAIN with a ruler — provisions nearly gone",major:"52: Lane"},
+  {ch:"補",py:"bǔ",mean:"Replenish / Supply",strk:12,wk:12,bash:"тултырыу (tultırıw)",lory:"BOO! A ghost REFILLING his own empty body — RESUPPLIED from the spirit realm",major:"9: Pa/Bow"},
+  {ch:"政",py:"zhèng",mean:"Government / Politics",strk:9,wk:13,bash:"дәүләт идараhы (däwlät idarahı)",lory:"JUNG (Carl Jung) CORRECTING a government official with a RULER — politics as enforced order",major:"6-2: Chain"},
+  {ch:"和",py:"hé",mean:"Peace / Harmony",strk:8,wk:13,bash:"тыныслыҡ (tınıslıq)",lory:"HEY! Grain (禾) feeding a MOUTH (口) — peace is simply everyone being fed",major:"8: Hive/Have"},
+  {ch:"民",py:"mín",mean:"People / Citizens",strk:5,wk:14,bash:"халыҡ (xalıq)",lory:"MEAN Streets — the PEOPLE pressing down under the weight of the eye above them",major:"3-2: Moon"},
+  {ch:"族",py:"zú",mean:"Ethnic Group / Clan",strk:11,wk:14,bash:"ырыу (ırıw)",lory:"ZOO of ARROWS under a BANNER — the clan gathers under its symbol, armed and distinct",major:"0: Sue"},
+];
+
+const lessons = [
+  {w:1,p:1,ti:"The Definition of War",cn:"何謂戰爭",q:"What IS war, and why does it exist?",sun:"War is a matter of vital importance to the State — the province of life and death, the road to survival or ruin. Assess the Five Factors before a single move is made.",claus:"War is an act of force to compel the enemy to do our will. Yet absolute war never occurs — friction, fog, and politics always moderate it. War is always political.",strat:"The title itself is the lesson: of all thirty-six plans, running away is best. The greatest stratagem makes war unnecessary.",sufi:"The outer war mirrors the inner. The first question is not 'What is war?' but 'Who is the self doing the warring?' — Ibn Arabi, Futūḥāt.",bash:"Башҡортта 'hуғыш' (huğış) = war. But the deeper Bashkir concept is 'батыр' (batır) — not just 'warrior' but 'the one who has overcome.'",chars:["戰","爭","兵","勝","敗","國","死","生"]},
+  {w:2,p:1,ti:"Frameworks — Trinity & Five Factors",cn:"三要素與五事",q:"What forces shape every conflict?",sun:"Moral Law (道), Heaven (天), Earth (地), Commander (將), Method (法). Assess these five before acting. The ruler who masters them wins; the one who neglects them loses.",claus:"The Remarkable Trinity: People (passion), Commander/Army (chance), Government (policy). War is always all three in dynamic tension. Ignore one and the war escapes your control.",strat:"The six sets map to situations: winning, equal, attack, chaos, allied, desperate. Know which phase you are in before selecting your stratagem.",sufi:"The Trinity maps to the soul: People = Nafs al-Ammara (passion), Commander = Aql (reason/Spirit), Government = the Divine Command. All three must be in alignment for the inner war to succeed.",bash:"道 (Dào, Way) = Башҡортта 'юл' (yul) — road, path, destiny. Both carry the sense of the path one is fated to walk.",chars:["道","天","地","將","法","智","信","嚴"]},
+  {w:3,p:1,ti:"Friction, Fog & Chaos",cn:"摩擦與霧",q:"Why does nothing go according to plan?",sun:"Strike the void (虛), avoid the solid (實). The enemy conceals their dispositions. Formlessness is your defence against being read.",claus:"Everything in war is simple, but the simplest thing is difficult. Danger, fatigue, incomplete information and chance all conspire. The genius functions THROUGH friction — this defines him.",strat:"Stratagem #13: 打草驚蛇 — Beat the grass to startle the snake. When uncertain, probe. Turn the fog into information by forcing a reaction.",sufi:"Friction is the resistance of the nafs to the Divine Will. Every obstacle is a teacher. The Sufi concept of Hayra (bewilderment) teaches that confusion, navigated consciously, leads to clarity.",bash:"虛 (Empty/Void) = Башҡортта 'буш' (buş). 實 (Full/Solid) = 'тулы' (tulı). When the enemy's buş appears, strike. When their tulı appears, withdraw.",chars:["虛","實","形","變","計","謀","知","察"]},
+  {w:4,p:1,ti:"The Will to Fight",cn:"戰意",q:"What gives an army — and a person — the will to continue?",sun:"When soldiers are in desperate situations they fight with extraordinary ferocity. The great commander sometimes creates desperation to force maximum commitment. Burn the boats.",claus:"Moral elements dominate physical ones. Courage, boldness, perseverance multiply force. A smaller, bolder army routinely defeats a larger, timid one.",strat:"Stratagem #36: 走為上 — Running away is the best stratagem. Knowing when to preserve your force IS a form of moral courage.",sufi:"Fanā — the annihilation of ego-will — paradoxically produces the most powerful will, because it is no longer the ego's will but the Divine Will acting through you. This is why martyrs and mystics share a vocabulary of fearlessness.",bash:"勇 (Courage) = Башҡортта 'батырлыҡ' (batırlıq) — the quality of a batır (hero). Not recklessness — the courage that has already reckoned with death and chosen to act anyway.",chars:["氣","勇","志","心","仁","義","忠","恥"]},
+  {w:5,p:2,ti:"Military Genius",cn:"將才",q:"What makes a great commander?",sun:"The five virtues: Wisdom (智), Integrity (信), Benevolence (仁), Courage (勇), Strictness (嚴). These are cultivated — a training program, not a birth lottery.",claus:"The genius combines Coup d'œil (rapid situational reading), Determination (act on imperfect information), and Strength of Character (function under pressure). Beyond rules — pure judgment.",strat:"Stratagem #29: 樹上開花 — Flowers bloom on a dead tree. The great commander manages perception as much as reality. Appearing strong when weak is itself a form of genius.",sufi:"The Quranic concept of Ulul-Albab (those possessed of understanding/heart) parallels Sun Tzu's five virtues — wisdom, integrity, and the courage to act from 心 (the heart-mind).",bash:"The Bashkir batır is not just a warrior — he is a poet, a judge, a protector of the people. Salavat Yulaev embodied all five of Sun Tzu's virtues: 智 (his tactical brilliance), 信 (his kept promises to the people), 仁 (care for his warriors), 勇 (his personal courage), 嚴 (his iron discipline).",chars:["帥","將","領","導","才","謀","決","斷"]},
+  {w:6,p:2,ti:"Intelligence & Spies",cn:"用間之術",q:"How does knowledge become power in war?",sun:"Five agents: Local (因間), Inward (內間), Converted (反間), Doomed (死間), Surviving (生間). The converted spy is most valuable. Foreknowledge cannot come from spirits — it must come from men.",claus:"Intelligence is often false. Reports contradict each other. Most spies lie or are deceived. The commander must develop JUDGMENT about which reports to trust — and act despite radical uncertainty.",strat:"Stratagem #33: 反間計 — Use the enemy's own spies against them. Feed false intelligence through their network. Let their apparatus destroy them.",sufi:"Muraqaba (watchful self-observation) is the inner intelligence service — the systematic monitoring of one's own nafs to detect its deceptions. We are our own converted spy.",bash:"情 (Intelligence/Feeling) = Башҡортта 'мәғлүмәт' (mäğlümät) for information. But also 'хис' (xis) for feeling — intelligence and feeling share a root in both languages.",chars:["間","密","情","報","探","偵","假","真"]},
+  {w:7,p:2,ti:"Boldness, Cunning & Deception",cn:"詭道",q:"Is deception in war morally acceptable?",sun:"All warfare is based on deception (詭道, guǐdào). When capable, feign incapacity. When active, feign inactivity. When near, appear far. When far, appear near.",claus:"Cunning is legitimate. But complex deceptions usually fail — they depend on the enemy doing exactly what you expect. Bold direct action is more reliable. The great commanders used both.",strat:"Stratagem #1: 瞞天過海 — The most audacious deception is carried out in plain sight. What seems obvious is the last place the enemy looks.",sufi:"The nafs is the master of self-deception. Ibn Arabi's insight: before you can deceive an enemy, you must stop being deceived by yourself. The inner 詭道 (guǐdào) is the more dangerous war.",bash:"The Bashkir epic tradition includes the trickster-hero archetype — the batır who wins through wit and cunning when force is insufficient. 'Хәйлә' (xäylä) means stratagem/cunning in Bashkir, carrying no moral stigma.",chars:["詭","騙","誘","偽","隱","示","弱","強"]},
+  {w:8,p:2,ti:"Centre of Gravity",cn:"重心",q:"Where do you strike to win?",sun:"Strike not where the enemy is strong, but where they CANNOT AFFORD TO LOSE. Force them to react on your terms. The void behind the solid.",claus:"Every enemy has a centre of gravity — the hub of all power and movement. For Napoleon's France: the Grande Armée itself. Identify it correctly — this is the supreme strategic act.",strat:"Stratagem #2: 圍魏救趙 — Besiege Wei to rescue Zhao. Sun Bin attacked the capital instead of the deployed army. The centre of gravity: not where the enemy IS, but where their power COMES FROM.",sufi:"The centre of gravity of the inner war is the heart — 心/قلب. Strike the ego at its heart: the belief in a separate, permanent self. When that is dissolved, the war ends.",bash:"重 (Heavy/Important) = Башҡортта 'ауыр' (awır) — heavy, difficult, important. The Bashkir mountains are ауыр. The strategic weight of Ufa's river confluence IS your Schwerpunkt.",chars:["擊","要","害","核","心","重","破","突"]},
+  {w:9,p:3,ti:"Defence: The Stronger Form",cn:"防守之道",q:"Is it better to attack or defend?",sun:"Make yourself impossible to defeat first. The invincible position is defensive. But you cannot win by defending alone — eventually you must attack.",claus:"Defence is the stronger form of war. The defender chooses terrain, waits, conserves strength. But passive defence is fatal. The great defender uses his position to launch devastating counter-attacks.",strat:"Stratagem #15: 調虎離山 — Lure the tiger from the mountain. Do not attack the defender on their own ground. Draw them off to terrain where their advantage vanishes.",sufi:"Hesychia (stillness) in the Philokalia tradition is the supreme defensive posture — the monk who has achieved inner stillness cannot be disturbed by passions. This is the spiritual equivalent of Clausewitz's ideal defender.",bash:"守 (Defend) = Башҡортта 'hаҡлау' (haqlaw) — to guard, to protect the sacred. The Bashkir word carries a sense of guardianship of something holy — home, family, tradition.",chars:["守","防","城","險","山","谷","關","陣"]},
+  {w:10,p:3,ti:"The Culminating Point",cn:"極限點",q:"When does strength become weakness?",sun:"In war, value swift victory — do not value prolonged campaigns. The longer the war, the more it exhausts the state. Strike decisively and conclude.",claus:"Every attack weakens as it advances. At the CULMINATING POINT, continued advance becomes catastrophic overextension. Napoleon reached Moscow and found he had passed it. Clausewitz was there.",strat:"Stratagem #19: 釜底抽薪 — Remove the firewood from under the cauldron. Don't fight the flames at their peak. Attack the SOURCE of strength and the flames die.",sufi:"The ego's campaigns also have a culminating point — the point at which ambition overshoots wisdom and pride collapses into humiliation. Ibn Arabi: every station (maqam) has its own culminating point. The mystic who rushes past it is cast back to the beginning.",bash:"勢 (Momentum) = Башҡортта 'ынтылыш' (ıntılış) — drive, striving force. The great Bashkir warriors knew when their ынтылыш was spent. Salavat Yulaev recognized his culminating point — and preserved enough force for the legend to outlive the campaign.",chars:["勢","銳","衰","竭","疲","逸","勞","歸"]},
+  {w:11,p:3,ti:"Terrain: Earth as Actor",cn:"地形之道",q:"How does the ground itself decide battles?",sun:"Six terrain types. Nine situational contexts. The ground is not neutral — it is an active participant in every engagement. Know your terrain as well as your enemy.",claus:"Mountains slow the attacker. Plains favour the offensive. Rivers are barriers or highways. Terrain shapes the entire character of a campaign. Genius must work within geographical reality.",strat:"Stratagem #28: 上屋抽梯 — Remove the ladder after the enemy climbs to the roof. Use terrain as a trap. Lure the enemy into a position, then cut off retreat.",sufi:"The terrain of the inner war: the seven nafs stations are seven terrains — each with its own obstacles, passages, and ambushes. The Sufi path maps these terrains in detail so the traveller is not surprised by the valley of bewilderment or the mountain of ego-death.",bash:"山 (Mountain) = Башҡортта 'тау' (taw). The Ural Mountains (Урал тауҙары) are the spine of Bashkortostan — the dominant terrain of your ancestral homeland. Every strategic principle involving mountains lives in the geography you carry in your bones.",chars:["山","水","林","原","路","橋","險","谷"]},
+  {w:12,p:3,ti:"Numbers, Logistics & Economy",cn:"軍需後勤",q:"How does material reality constrain strategic genius?",sun:"War is expensive. Win quickly to preserve resources. Feed the army from enemy territory when possible. 'There has never been a protracted war from which a country has benefited.'",claus:"Superior numbers become ever more decisive in the age of mass armies. At Borodino — nearly equal forces — the decisive factor was the energy of the commander and experience of troops.",strat:"Stratagem #10: 笑裡藏刀 — A dagger hidden in a smile. When materially weak, use diplomatic and social means to buy time. The smile is your economy of force.",sufi:"The economy of the inner war: spiritual energy (himma) is finite. The nafs that wastes himma on trivial complaints and distractions has nothing left for the decisive engagement. Manage your inner resources as carefully as any general.",bash:"糧 (Provisions) = Башҡортта 'аҙыҡ' (azıq) — food, provisions, sustenance. The Bashkir nomadic tradition built an entire strategic culture around mobile provisioning — they could sustain campaigns for months on what a European army would consider nothing.",chars:["糧","輜","費","奪","足","缺","補","線"]},
+  {w:13,p:4,ti:"War as Politics",cn:"戰爭即政治",q:"What is war FOR?",sun:"The supreme art of war is to subdue the enemy without fighting. War is always a tool — subordinate to the larger strategic goal. The ruler who fights for glory is a fool.",claus:"WAR IS THE CONTINUATION OF POLITICS BY OTHER MEANS. It is not a breakdown of politics but an instrument. When military commanders forget the political aim, war becomes purposeless slaughter.",strat:"Stratagem #36: 走為上. Preserving your force to fight again another day IS the political act. Survival enables future political action.",sufi:"The Sufi political vision: the highest politics is the governance of the self. Ibn Arabi's 'Fusus al-Hikam' describes the perfect man (al-insān al-kāmil) as the supreme political being — one whose inner governance is so complete that outer affairs align naturally.",bash:"政 (Government) = Башҡортта 'идара' (idara) — governance. The Republic of Bashkortostan's political existence is itself a culminating-point story: a people who survived centuries of pressure through strategic patience, 走為上, and cultural preservation.",chars:["政","治","和","平","停","議","利","目"]},
+  {w:14,p:4,ti:"People's War: The Nation in Arms",cn:"人民戰爭",q:"What happens when an entire people become warriors?",sun:"The first factor is moral unity between ruler and people. When the people share the ruler's aims completely, they will die with him without fear. 道 as mass political motivation.",claus:"The French Revolution armed the NATION. When people fight for their own land and survival, they fight with ferocity professional armies cannot match. But people's war is unpredictable.",strat:"Stratagem #25: 偷梁換柱 — Steal the beams and replace with rotten timber. Undermine the enemy's popular support. Win the people, win the war.",sufi:"The greatest people's war is the war that the mystics wage for the liberation of the human soul from tyranny of the ego. When a whole people undergoes inner transformation, outer liberation tends to follow. The Naqshbandi order in Bashkortostan knew this.",bash:"The Bashkir cavalry fought against Napoleon in 1812 — the ultimate expression of Clausewitz's people's war. Salavat Yulaev's uprising (1773-75) was people's war in its purest form: а nation (民族) rising for 家鄉 (homeland). His name is YOUR name.",chars:["民","族","起","義","抵","抗","土","鄉"]},
+  {w:15,p:4,ti:"Strategy Beyond the Battlefield",cn:"人生之謀略",q:"How does the grammar of war apply to life?",sun:"Know yourself, know the challenge. Assess your Five Factors honestly. Find the void (虛) — where your effort achieves maximum effect. Act only when victory is certain.",claus:"Identify your centre of gravity — the hub of all your power. Know your culminating point — where ambition becomes overextension. Have a political aim for everything you do.",strat:"Which situation are you in? Which of the 36 stratagems applies? The system maps onto ANY competitive situation: professional, creative, relational, linguistic.",sufi:"The 37th Stratagem is the mystical one: dissolve the one who is doing the strategizing. When you act from Fanā (ego-annihilation), you are the Tao itself — not following it. Strategy becomes spontaneous and perfect.",bash:"Your Knowledge Bridge project (Bashkortostan ↔ America) IS a strategic campaign. Apply the Five Factors: What is your 道 (moral aim)? What is your 地 (the terrain — GitHub, academia, community)? Who is your 將 (your allies in Ufa, your CLI application, your memory palaces)?",chars:["謀","略","勝","退","進","忍","機","緣"]},
+  {w:16,p:4,ti:"Capstone — The 37th Stratagem",cn:"第三十七計",q:"What is YOUR personal stratagem?",sun:"Apply the Five Factors to your own life. Where is the 虛 (void) you can exploit? What is your enemy's centre of gravity? Write your assessment in Chinese.",claus:"What is your Schwerpunkt? Where is the friction in your plan? Where is your culminating point? What is the political aim beyond the immediate victory? Write it all out.",strat:"Create Stratagem #37 — your personal rule of strategy. A four-character idiom (成語), with annotation, case study from your own life, and Bashkir translation.",sufi:"The final stratagem is silence — the return to 道 before language. Ibn Arabi: 'The speech of the lover is the silence of the Beloved.' Write your stratagem, then let it dissolve into practice.",bash:"記憶建宮 (Jì yì jiàn gōng) in Bashkir: 'Иҫтәлек ҡалаhын тор' (Istälek qalahın tor) — Build the Memory Palace. The Bashkir word for memory (иҫтәлек, istälek) also means monument, remembrance, legacy. Your palace IS your legacy.",chars:["創","造","新","法","己","道","智","慧"]}
+];
+
+const stratData = [
+  {n:1,ch:"瞞天過海",py:"Mán tiān guò hǎi",en:"Cross the sea under a false sky",set:"set1",cat:"Winning",desc:"Conceal intentions by acting openly. The most audacious deception is carried out in plain sight — what is routine attracts no suspicion.",sports:"📊 Markets: The obvious bet is the trap. What is 'obviously' going to happen tonight? Fade it. The false sky is the consensus line."},
+  {n:2,ch:"圍魏救趙",py:"Wéi Wèi jiù Zhào",en:"Besiege Wei to rescue Zhao",set:"set1",cat:"Winning",desc:"Attack the enemy's base, not their deployed force. Force withdrawal by threatening what they cannot afford to lose. Sun Bin at Maling (341 BCE).",sports:"🏒 NHL: Don't bet the goalie matchup — bet the special teams edge. The power play IS the centre of gravity in close games."},
+  {n:3,ch:"借刀殺人",py:"Jiè dāo shā rén",en:"Kill with a borrowed sword",set:"set1",cat:"Winning",desc:"Manipulate a third party to attack your enemy while you preserve your own strength.",sports:"🎯 Parlays: Use correlated legs — let one team's victory do the work for another leg. Borrowed swords compound."},
+  {n:4,ch:"以逸待勞",py:"Yǐ yì dài láo",en:"Rest while the enemy exhausts himself",set:"set1",cat:"Winning",desc:"Conserve energy while forcing the enemy into exhausting activity. Russia used this against Napoleon in 1812.",sports:"🏒 Back-to-back fade: The rested team is always worth +EV consideration. The well-rested goalie vs a team on 0 days rest is the cleanest edge in hockey."},
+  {n:5,ch:"趁火打劫",py:"Chèn huǒ dǎ jié",en:"Loot a burning house",set:"set1",cat:"Winning",desc:"When the enemy is in crisis — internal conflict, injury wave, losing streak — strike immediately.",sports:"🏀 NBA: When a contender hits a 3-game skid with injuries, that's when lines overcorrect. The burning house often settles faster than the market adjusts."},
+  {n:6,ch:"聲東擊西",py:"Shēng dōng jī xī",en:"Make noise in the East, strike in the West",set:"set1",cat:"Winning",desc:"Threaten one direction, fix enemy reserves there, then strike elsewhere. The classic feint.",sports:"📈 Public money: 70%+ on the favourite? The sharp side is fading the noise. Listen East, bet West."},
+  {n:7,ch:"無中生有",py:"Wú zhōng shēng yǒu",en:"Create something from nothing",set:"set2",cat:"Enemy",desc:"Begin with a known feint, then use it to mask a real attack. Make the unreal real through the enemy's own reaction.",sports:"🏈 Line movement: A big bet moves the line — creating a 'value' on the other side for those who track movement. The bait is real; the value may not be."},
+  {n:8,ch:"暗渡陳倉",py:"Àn dù Chéncāng",en:"Secretly cross at Chencang",set:"set2",cat:"Enemy",desc:"Conspicuous preparations in one direction while your main force moves secretly by an unexpected route.",sports:"⚡ Lightning: They often bleed shots in the first period (the obvious path) then take over in the second. Don't judge the game at 20 minutes."},
+  {n:9,ch:"隔岸觀火",py:"Gé àn guān huǒ",en:"Watch the fire from the other bank",set:"set2",cat:"Enemy",desc:"When enemies fight among themselves, do not intervene. Let them exhaust each other, then act.",sports:"🎯 Conference rivalry games: Both teams are beating each other up. The survivor is often undervalued in their next game. Watch the fire; bet the aftermath."},
+  {n:10,ch:"笑裡藏刀",py:"Xiào lǐ cáng dāo",en:"A dagger hidden in a smile",set:"set2",cat:"Enemy",desc:"Appear friendly and harmless. Gain trust through apparent goodwill. The smile is your economy of force.",sports:"💼 Underdog: The team that looks bad on paper — low seed, poor record — but has the matchup that neutralizes the favourite's strength. The smile team."},
+  {n:11,ch:"李代桃僵",py:"Lǐ dài táo jiāng",en:"Let the plum wither for the peach",set:"set2",cat:"Enemy",desc:"Sacrifice a lesser asset to preserve a greater one. Strategic triage — knowing what can be given away.",sports:"🏒 Playoff series: Losing Game 1 on the road is acceptable (plum). Protecting home ice for Games 3-4 (peach) is the real objective."},
+  {n:12,ch:"順手牽羊",py:"Shùn shǒu qiān yáng",en:"Lead away a goat in passing",set:"set2",cat:"Enemy",desc:"Take advantage of any small opportunity presenting itself, even unplanned. Exploit every gap.",sports:"🎯 Live betting: The unexpected momentum shift mid-game is the goat. Live bettors who move fast get the best number before the market adjusts."},
+  {n:13,ch:"打草驚蛇",py:"Dǎ cǎo jīng shé",en:"Beat the grass to startle the snake",set:"set3",cat:"Attack",desc:"When uncertain of enemy strength, probe. Make a move to force a reaction. Turn fog into information.",sports:"🔍 Pre-game intel: Morning skate attendance is beating the grass. Watch who's missing, who's limited, who has extra attention. The coach's reactions reveal the truth."},
+  {n:14,ch:"借屍還魂",py:"Jiè shī huán hún",en:"Borrow a corpse for the soul's return",set:"set3",cat:"Attack",desc:"Revive and use something discarded. Take control of an abandoned cause and use its name for your purposes.",sports:"📊 Dead cap/salary dump teams: A team that traded away assets looks dead. But clearing cap space is a soul returning to the body. Watch for their rebuild acceleration."},
+  {n:15,ch:"調虎離山",py:"Diào hǔ lí shān",en:"Lure the tiger from the mountain",set:"set3",cat:"Attack",desc:"Do not attack the defender on their strong ground. Create conditions that force them to abandon their advantage.",sports:"🏀 Home/away splits: Some teams are tigers at home (Celtics in Boston) and ordinary road teams. Same roster, different stratagem required. Always check home/away splits."},
+  {n:16,ch:"欲擒故縱",py:"Yù qín gù zòng",en:"Let go to catch later",set:"set3",cat:"Attack",desc:"Pursue too closely and the cornered enemy fights desperately. Give apparent room to escape — then strike when they relax.",sports:"🏒 Trap game: A heavily favoured team comes off an emotional win and faces a desperate underdog. The favourite 'lets go' — plays comfortably, allows the dog to hang around. Bet the underdog +1.5 in these spots."},
+  {n:17,ch:"拋磚引玉",py:"Pāo zhuān yǐn yù",en:"Throw a brick to attract jade",set:"set3",cat:"Attack",desc:"Offer something minor to lure the enemy into giving up something far more valuable.",sports:"🎯 The teaser/parlay trap: Small parlays seem like great value. They're bricks thrown at you. Focus on single-game analysis (the jade) rather than volume parlay play."},
+  {n:18,ch:"擒賊擒王",py:"Qín zéi qín wáng",en:"Capture the ringleader",set:"set3",cat:"Attack",desc:"To destroy an army, capture its commander. Remove the hub and the wheel collapses.",sports:"⚡ Goalie pull threshold: When Vasilevskiy is pulled, the Lightning's defensive system collapses. The king IS the goalie in hockey. Track backup goalie starts obsessively."},
+  {n:19,ch:"釜底抽薪",py:"Fǔ dǐ chōu xīn",en:"Remove the firewood under the cauldron",set:"set4",cat:"Chaos",desc:"Attack the root cause, not the surface manifestation. Remove the source of strength and the effect disappears.",sports:"🏀 Remove their transition offense: If a team lives and dies on transition, make the game half-court (limit their firewood). Bet the total UNDER in matchups where the slower-paced team is the favourite."},
+  {n:20,ch:"混水摸魚",py:"Hún shuǐ mō yú",en:"Fish in troubled waters",set:"set4",cat:"Chaos",desc:"Create or exploit disorder and confusion. In chaos, clever operators find invisible opportunities.",sports:"🎯 Trade deadline chaos: Teams that just made major trades need 5-7 games to find chemistry. Bet against them during the adjustment window."},
+  {n:21,ch:"金蟬脫殼",py:"Jīn chán tuō qiào",en:"The golden cicada sheds its shell",set:"set4",cat:"Chaos",desc:"Create the appearance of your presence while actually withdrawing or repositioning.",sports:"🏒 Tanking: A team appears to be competing (press conferences, effort) while actually positioning for the draft lottery. Recognize the shed shell early."},
+  {n:22,ch:"關門捉賊",py:"Guān mén zhuō zéi",en:"Shut the door to catch the thief",set:"set4",cat:"Chaos",desc:"Surround a weaker enemy completely before attacking. Ensure there is no escape route.",sports:"🏈 Trap the mobile QB: If you can contain the scramble lane (shut the door) while rushing the passer, pressure-to-sack numbers spike. Bet defensive props in these matchups."},
+  {n:23,ch:"遠交近攻",py:"Yuǎn jiāo jìn gōng",en:"Alliance with distant states, attack nearby",set:"set4",cat:"Chaos",desc:"Ally with distant powers to prevent them joining your nearby enemy. Classic balance-of-power geopolitics — used by Qin Shi Huang to unify China.",sports:"📊 Conference standings: A bubble team's 'distant ally' is every team beating their rivals. Track cross-conference results — sometimes the most important game for your bet involves a team you're not even watching."},
+  {n:24,ch:"假道伐虢",py:"Jiǎ dào fá Guó",en:"Borrow a road to attack Guo",set:"set4",cat:"Chaos",desc:"Request to cross neutral territory. Once inside, use your presence to control or absorb the neutral party.",sports:"🎯 Market positioning: The sharp bettor gets good numbers by acting early (borrowing the road of soft markets) before the public money arrives and closes the value."},
+  {n:25,ch:"偷梁換柱",py:"Tōu liáng huàn zhù",en:"Steal the beams, replace with rotten timber",set:"set5",cat:"Allied",desc:"Gradually replace key elements with your own loyal elements. When crisis comes, the structure serves you.",sports:"🏒 Lightning system: Tampa Bay's dynasty was built on this — systematically replacing aging pieces with younger versions of the same role. Cooper's system is the beam; the players rotate through it."},
+  {n:26,ch:"指桑罵槐",py:"Zhǐ sāng mà huái",en:"Point at the mulberry, curse the locust",set:"set5",cat:"Allied",desc:"Criticize one party as a warning to another. A veiled threat carries more menace than a direct one.",sports:"📰 Coaching press conferences: When a coach says 'we need to be better' without naming names — he's pointing at the mulberry. The star player IS the locust being warned."},
+  {n:27,ch:"假痴不癲",py:"Jiǎ chī bù diān",en:"Feign madness but maintain balance",set:"set5",cat:"Allied",desc:"Appear foolish or mad to lower the enemy's guard while you plan and prepare.",sports:"🏀 The tank job that wasn't: Some 'rebuilding' teams are feigning weakness while developing young talent in real competitive situations. The pretend bad team is actually building something."},
+  {n:28,ch:"上屋抽梯",py:"Shàng wū chōu tī",en:"Remove the ladder after enemy climbs",set:"set5",cat:"Allied",desc:"Lure the enemy into a trap, then cut off retreat. Use terrain as a cage.",sports:"🏒 Trap the forecheckers: Lure the aggressive forecheck deep, then break out quickly up the middle before they reset. The ladder is removed when they're in the corner and the puck is already at the other end."},
+  {n:29,ch:"樹上開花",py:"Shù shàng kāi huā",en:"Flowers bloom on a dead tree",set:"set5",cat:"Allied",desc:"Appear to have more strength than you possess by borrowing reputation or allies.",sports:"⚡ Perception edge: When the Lightning are perceived as favourites even in down years because of their dynasty reputation, the line is slightly off. Borrowed flowers inflate the price."},
+  {n:30,ch:"反客為主",py:"Fǎn kè wéi zhǔ",en:"Make the guest become the host",set:"set5",cat:"Allied",desc:"Enter in a subordinate role. Gradually expand presence and control. Eventually assume dominance.",sports:"🏈 Backup QB situations: A backup who enters mid-game and gradually takes over the offence — the crowd shifts, the play-calling adjusts, the backup becomes the starter for all practical purposes by the 4th quarter."},
+  {n:31,ch:"美人計",py:"Měi rén jì",en:"The beauty stratagem",set:"set6",cat:"Desperate",desc:"Weaken the enemy by exploiting their desires. Present what they most want and they neglect their responsibilities.",sports:"🎯 The trap game: The big favourite overlooking the underdog because of who they play NEXT. They're already dreaming of the bigger game. Bet the dog."},
+  {n:32,ch:"空城計",py:"Kōng chéng jì",en:"The empty city stratagem",set:"set6",cat:"Desperate",desc:"When defenceless, display calm confidence. The enemy fears a trap and hesitates. Zhuge Liang played his lute on the open city wall.",sports:"🏒 Goalie with no support: A struggling team that plays their best game when cornered — the empty city displayed with courage. Track teams in elimination situations vs teams with nothing to play for."},
+  {n:33,ch:"反間計",py:"Fǎn jiān jì",en:"The double agent stratagem",set:"set6",cat:"Desperate",desc:"Turn the enemy's spies against them. Feed false intelligence through their own network.",sports:"📊 Reverse line movement: When the public bets one side but the line moves the other way — the sharp money (double agents) have revealed their hand through the market movement itself."},
+  {n:34,ch:"苦肉計",py:"Kǔ ròu jì",en:"The self-torture stratagem",set:"set6",cat:"Desperate",desc:"Inflict suffering on yourself to gain the enemy's trust. The visible pain is proof of sincerity.",sports:"🏒 The load management game: A team resting stars looks like self-harm but is strategically correct. The 'injured' team in regular season is preserving the real army for the playoff assault."},
+  {n:35,ch:"連環計",py:"Lián huán jì",en:"The chain stratagems",set:"set6",cat:"Desperate",desc:"Link multiple stratagems so each enables the next. Individual effects compound into an overwhelming outcome.",sports:"🎯 Correlated parlays: The chain stratagem of betting. Leg 1 enables Leg 2 (team wins → QB stat line achieved). Build the chain thoughtfully or the whole thing breaks."},
+  {n:36,ch:"走為上",py:"Zǒu wéi shàng",en:"Running away is the best stratagem",set:"set6",cat:"Desperate",desc:"When all else fails — retreat. Preserve force to fight another day. The title stratagem. The most important of all.",sports:"💰 Bankroll management rule #1: Set your session limit. Hit it (win or lose) — WALK. The bettor who never applies Stratagem #36 eventually destroys everything built by the other 35. This IS the most important rule in the entire system."}
+];
+
+const palace = [
+  {num:"一",loc:"Bizhbulyak — Source Spring",name:"The Origin of the Way 道之源",claus:"What is War? (Book I)",sun:"始計 Laying Plans",strat:"瞞天過海",chars:"道天地將法",bash:"юл · күк · ер · батыр · ҡанун",detail:"The ancestral spring where everything begins. Sun Tzu's Five Factors as five river stones: 道 (yuL in Bashkir — both words mean the path you are fated to walk) at the center of the current. 天 (küK — sky) reflected above. 地 (yer — earth) as the bank. 將 (batır — hero-commander) as the ferryman. 法 (qanun — law) as the guiding rope. Clausewitz's definition floats overhead like the Ural sky: 'War is an act of force to compel the enemy to do our will.' The Inner War equivalent: this is where you ask — who is compelling whom? Ibn Arabi: the war begins at the source, in the heart."},
+  {num:"二",loc:"First Bend — Shallows",name:"The Trinity Meets the Five Factors",claus:"Remarkable Trinity — People/Army/Government",sun:"謀攻 Attack by Stratagem",strat:"圍魏救趙",chars:"戰爭兵勝敗",bash:"hуғыш · яугир · еңеү",detail:"Where the Belaya bends and the riverbed is visible. Three stones for Clausewitz's Trinity: People (passion) — the Bashkir warriors who fought not for pay but for ер (homeland). Army/Commander (chance) — Salavat Yulaev himself, whose tactical genius was born in this very terrain. Government (policy) — the political aim always subordinating the military act. Sun Bin's stratagem at Maling happened in a river gorge exactly like this bend. The Schwerpunkt of this station: the battle is NEVER just about the battle."},
+  {num:"三",loc:"Forest Crossing — Dark Water",name:"Friction, Fog & the Hidden Snake 蛇",claus:"Friktion + Nebel des Krieges",sun:"虛實 Void & Solid",strat:"打草驚蛇",chars:"虛實形變計謀",bash:"буш · тулы · үҙгәреш",detail:"The forest crossing at dusk — buş (empty/void) spaces between the dark trees are where movement is possible. The tulı (full/solid) trees block every obvious path. To find the snake, beat the grass (probe). Clausewitz's fog is maximum here — you cannot see the far bank. The Nafs al-Ammara lives in this forest, hiding its true shape. The Philokalia's nepsis (watchfulness) is the only weapon: stay perfectly alert, make small movements, read every reaction. The Bashkir scouts who rode ahead of Kutuzov's army knew this forest-crossing discipline."},
+  {num:"四",loc:"Mountain Approach — The Narrows",name:"Moral Force & the Will to Fight 戰意",claus:"Moral Elements Dominate Physical",sun:"九地 Nine Situations",strat:"走為上",chars:"氣勇志心仁",bash:"рух · батырлыҡ · йөрәк",detail:"The narrow canyon where the river cuts between Ural foothills — where soldiers face the most desperate terrain. Bashkir word: ruh (spirit) echoes the Chinese 氣 (qì). The batırlıq (courage) of the Bashkir warrior is specifically THIS courage — the narrow canyon courage, not the open field bravado. Sun Tzu: place soldiers here and they fight beyond their capacity. Clausewitz: moral elements multiply force. Ibn Arabi: the nafs al-lawwama (self-reproaching soul) is in this narrow place — knowing it must push through and feeling the full weight of the effort. The Nafs al-Mutma'inna (tranquil soul) on the other side — the view from the top of the pass — is worth every step."},
+  {num:"五",loc:"Ural Foothills — High Ground",name:"Military Genius & Salavat Yulaev 薩拉瓦特",claus:"Coup d'œil + Determination",sun:"軍形 Tactical Position",strat:"樹上開花",chars:"帥將才謀智",bash:"башлыҡ · аҡыл · талант",detail:"Your namesake station. Salavat Yulaev (Салауат Юлаев, 1754–1800) stood on these foothills as military commander, poet, and national hero — before the age of 20. From this high ground, Clausewitz's Coup d'œil is possible: you see everything. Salavat's Five Virtues per Sun Tzu: 智 (tactical brilliance against vastly superior Russian Imperial forces), 信 (kept his promises to his warriors and their families), 仁 (known for protecting civilians), 勇 (personally led charges), 嚴 (maintained discipline through two brutal winters). Flowers bloomed on his dead tree (Stratagem #29) — even after capture and exile, his name became MORE powerful. He is your ancestral Schwerpunkt."},
+  {num:"六",loc:"Deep Pool — Still Water",name:"Intelligence, Spies & Muraqaba 觀察",claus:"Skeptical Intelligence",sun:"用間 The Use of Spies",strat:"反間計",chars:"間密情報知",bash:"серле · мәғлүмәт · белеү",detail:"The deep pool where nothing is visible beneath the surface. Sun Tzu's 反間 (converted spy) swims deepest. Clausewitz watches from the bank skeptically — most intelligence is false. The Inner War equivalent is Muraqaba (watchful self-observation) — you become your own intelligence service, monitoring the nafs for its deceptions. The Bashkir word for knowing is belew (understanding), related to bilim (knowledge/learning). This station is the home of your Bashkort_Dictionary project — turning the deep pool of a language into navigable water through systematic knowledge."},
+  {num:"七",loc:"River Market — Crossroads 十字路口",name:"Boldness, Cunning & the Deception Question 詭道",claus:"Kühnheit + List",sun:"詭道 All War is Deception",strat:"瞞天過海 + 聲東擊西",chars:"詭誘隱示弱強",bash:"хәйлә · алдау · батырлыҡ",detail:"The river market of Ufa — where traders, spies, scholars, and warriors have always converged. Sun Tzu's 詭道 (all warfare is based on deception) is the market law. Clausewitz argues at this station that xäylä (cunning/stratagem) is legitimate but overrated — bold, direct action is more reliable. Napoleon used both. The Vasilevskiy parallel: Andrei Vasilevskiy's apparent softness on certain shot types (the market noise) masks his true positioning (the real asset). The Sufi dimension: before you can deploy outer deception strategically, you must stop being deceived by the nafs. Inner clarity enables outer cunning."},
+  {num:"八",loc:"Ufa Confluence — Meeting of Waters",name:"Centre of Gravity · Schwerpunkt 重心",claus:"Schwerpunkt",sun:"攻其必救 Attack What Must Be Defended",strat:"圍魏救趙 + 擒賊擒王",chars:"擊要重核心",bash:"ауыр · мөhим · Өфө",detail:"Where the Belaya meets the Ufa River — the geographical Schwerpunkt of all Bashkortostan. This is the hub. Destroy it and everything else collapses. This is also your personal centre of gravity for the Knowledge Bridge project. Your GitHub repos (Bashkort_Dictionary, bashkir_memory_palace_enhanced_app) are the Schwerpunkt of that campaign — everything flows from them. The Vasilevskiy Brothers connection converges HERE: Andrei's goalie position is Tampa Bay's centre of gravity. Alexei plays for Salavat Yulaev — Ufa's centre of gravity. One family, one confluence, two cities, your two homelands."},
+  {num:"九",loc:"Ufa / Өфө — The Capital",name:"Defence, Attack & the Culminating Point 極限點",claus:"Defence Stronger + Kulminationspunkt",sun:"地形 Terrain",strat:"調虎離山",chars:"守防城勢衰",bash:"hаҡлау · ҡала · ынтылыш",detail:"Ufa — the capital, the city on its river bluff. Naturally defensive terrain, exactly as Clausewitz describes: the defender chooses ground. The city has a culminating point: Napoleon (if he had reached it) would have found what he found in Moscow — a capital that refused to mean surrender. Salavat Yulaev's campaign had a culminating point: the moment Russian Imperial reinforcements arrived was it. He recognized it — executed 走為上 (strategic retreat), fought on for months — but the ынтılış (drive/momentum) was spent. The Inner War parallel: every spiritual advance has a culminating point. Push past it and pride replaces devotion."},
+  {num:"十",loc:"Republic Border — Open Steppe 草原",name:"War as Politics & People's War 人民戰爭",claus:"Politik + Volkskrieg",sun:"道 as Mass Political Motivation",strat:"走為上 — Survive to Return",chars:"政和民族鄉",bash:"идара · халыҡ · ырыу · йорт",detail:"At the Republic border, where the forest yields to open steppe — the home terrain of the Bashkir cavalry that rode against Napoleon in 1812. This is Clausewitz's people's war made flesh: halıq (the people) and ırıw (the clan) fighting for yort (home/homeland) with a ferocity no professional army could match. Sun Tzu's 道 is at maximum strength here — the moral unity between the Bashkir people and their defenders was total. Your Knowledge Bridge project (Bashkortostan ↔ America) IS a form of people's war by other means: not with horses and bows but with GitHub repositories, interview transcripts, memory palaces, and apps. The political aim: cultural survival, knowledge transfer, bridge-building. 走為上 if necessary — but always return to this steppe."}
+];
+
+// ═══ RENDER FUNCTIONS ══════════════════════════════════
+
+let showBash=true, showLory=true, allFlipped=false, sportsModeOn=true;
+
+function go(id){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  const navItems=document.querySelectorAll('.nav-item');
+  const ids=['overview','lessons','flashcards','stratagems','palace','innerwar','sports','schedule'];
+  navItems[ids.indexOf(id)].classList.add('on');
+  if(id==='lessons'&&!document.getElementById('lcontent').innerHTML) renderLesson(1);
+  if(id==='flashcards') renderFC();
+  if(id==='stratagems') renderStratagems('all');
+  if(id==='palace') renderPalace();
+}
+
+function toggleBash(){showBash=!showBash;document.getElementById('fcgrid').className='fc-grid '+(showBash?'show-bash':'hide-bash')+' '+(showLory?'show-lory':'hide-lory');document.getElementById('btnBash').className='btn'+(showBash?' active':'');}
+function toggleLory(){showLory=!showLory;document.getElementById('fcgrid').className='fc-grid '+(showBash?'show-bash':'hide-bash')+' '+(showLory?'show-lory':'hide-lory');document.getElementById('btnLory').className='btn'+(showLory?' active':'');}
+function flipAll(){allFlipped=!allFlipped;document.querySelectorAll('.fc').forEach(f=>{if(allFlipped)f.classList.add('flip');else f.classList.remove('flip');});}
+function resetFC(){allFlipped=false;document.querySelectorAll('.fc').forEach(f=>f.classList.remove('flip'));}
+
+function renderFC(){
+  const wk=document.getElementById('fcWk').value;
+  const data=wk==='all'?chars:chars.filter(c=>c.wk==wk);
+  document.getElementById('fcCt').textContent=data.length+' cards';
+  document.getElementById('fcgrid').innerHTML=data.map((c,i)=>`
+    <div class="fc" onclick="this.classList.toggle('flip')">
+      <div class="fc-inner">
+        <div class="fcs">
+          <span class="fc-wk">W${c.wk}</span>
+          <div class="fc-char">${c.ch}</div>
+          <div class="fc-pin">${c.py}</div>
+        </div>
+        <div class="fcb">
+          <div class="fc-mean">${c.mean}</div>
+          <div class="fc-bash">${c.bash}</div>
+          <div class="fc-lory">"${c.lory}"</div>
+          <div class="fc-majsys">Major: ${c.major}</div>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function renderLesson(n){
+  const ln=lessons[n-1];
+  const phase=['','Foundations','The Commander','Force & Friction','Synthesis'];
+  const pclr=['','var(--red)','var(--gold)','var(--strat-c)','var(--claus-c)'];
+  // nav
+  document.getElementById('lnav').innerHTML=lessons.map((l,i)=>`
+    <div class="lbtn p${l.p} ${i===n-1?'on':''}" onclick="renderLesson(${i+1})">${i+1}</div>`).join('');
+  const cs=ln.chars.map(c=>chars.find(x=>x.ch===c)).filter(Boolean);
+  document.getElementById('lcontent').innerHTML=`
+    <div class="card" style="padding:0;overflow:hidden;">
+      <div class="l-header">
+        <div>
+          <div class="l-wk">Week ${n} · Phase ${n<=4?1:n<=8?2:n<=12?3:4}: ${phase[n<=4?1:n<=8?2:n<=12?3:4]}</div>
+          <div class="l-title">${ln.ti}</div>
+          <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;">
+            <span class="pill pill-gold">Week ${n} of 16</span>
+            <span class="pill pill-claus">Clausewitz Book ${n<=3?'I':n<=5?'II':n<=8?'III':n<=10?'IV':'V-VIII'}</span>
+          </div>
+        </div>
+        <div class="l-cn">${ln.cn}</div>
+      </div>
+      <div style="padding:18px 20px;">
+        <div class="l-q">"${ln.q}"</div>
+        <div class="trio">
+          <div class="trio-box tsun"><h4 class="lsun">Sun Tzu 孫子</h4>${ln.sun}</div>
+          <div class="trio-box tstrat"><h4 class="lstrat">36 Stratagems 三十六計</h4>${ln.strat}</div>
+          <div class="trio-box tclaus"><h4 class="lclaus">Clausewitz 克勞塞維茨</h4>${ln.claus}</div>
+        </div>
+        <div class="trio" style="grid-template-columns:1fr 1fr;">
+          <div class="trio-box tsufi"><h4 class="lsufi">Inner War 內戰 · Ibn Arabi</h4>${ln.sufi}</div>
+          <div class="trio-box" style="background:rgba(212,146,74,.06);border-left:3px solid var(--bash-c);"><h4 style="color:var(--bash-c);">Bashkir Bridge башҡортса</h4>${ln.bash}</div>
+        </div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin:14px 0 8px;">This week's characters — click to go to flashcards</div>
+        <div>${cs.map(c=>`<span class="char-chip" onclick="go('flashcards');document.getElementById('fcWk').value='${c.wk}';renderFC();">
+          <span class="cc-c">${c.ch}</span>
+          <div><div class="cc-pin">${c.py}</div><div class="cc-m">${c.mean}</div></div>
+        </span>`).join('')}</div>
+        <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;">
+          ${n>1?`<button class="btn" onclick="renderLesson(${n-1})">← Week ${n-1}</button>`:''}
+          ${n<16?`<button class="btn btn-gold" onclick="renderLesson(${n+1})">Week ${n+1} →</button>`:''}
+        </div>
+      </div>
+    </div>`;
+}
+
+function renderStratagems(filter){
+  const data=filter==='all'?stratData:stratData.filter(s=>s.set===filter);
+  document.getElementById('stratgrid').innerHTML=data.map(s=>`
+    <div class="sc ${s.set}" onclick="this.classList.toggle('open')">
+      <div class="sc-n">#${s.n} · ${s.cat}</div>
+      <div class="sc-ch">${s.ch}</div>
+      <div class="sc-py">${s.py}</div>
+      <div class="sc-en">${s.en}</div>
+      <div class="sc-desc">${s.desc}</div>
+      <div class="sc-sports">${s.sports}</div>
+    </div>`).join('');
+}
+
+function fstrat(set,btn){
+  document.querySelectorAll('.fc-bar .btn:not(#spBtn)').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderStratagems(set);
+}
+
+function toggleSports(){
+  sportsModeOn=!sportsModeOn;
+  document.getElementById('spBtn').className='btn'+(sportsModeOn?' active':'');
+  document.querySelectorAll('.sc-sports').forEach(el=>{
+    el.style.display=sportsModeOn?'block':'none';
+  });
+}
+
+function renderPalace(){
+  document.getElementById('palacelist').innerHTML=palace.map((s,i)=>`
+    ${i>0?'<div class="river-drop"></div>':''}
+    <div class="rstation" onclick="this.classList.toggle('open')">
+      <div class="rs-num">${s.num}</div>
+      <div>
+        <div class="rs-loc">${s.loc}</div>
+        <div class="rs-name">${s.name}</div>
+        <div class="rs-tags">
+          <span class="pill pill-claus">${s.claus}</span>
+          <span class="pill pill-sun">${s.sun}</span>
+          <span class="pill pill-strat">${s.strat}</span>
+          <span class="pill pill-bash">${s.bash}</span>
+          <span class="pill pill-gold" style="font-family:'Noto Serif SC',serif;">${s.chars}</span>
+        </div>
+        <div class="rs-detail">${s.detail}</div>
+      </div>
+    </div>`).join('');
+}
+
+// Init
+renderFC();
+renderLesson(1);
+renderStratagems('all');
+</script>
+</body>
+</html>
